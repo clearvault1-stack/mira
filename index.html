@@ -14,7 +14,7 @@
 <style id="store-css">
 /* Layout: dark storefront; every color derives from 4 tokens the admin can change (accent, background, surface, text) */
 :root{
-  --green:#3bb8d0; --bg:#eef8fb; --surface:#ffffff; --text:#0f2b35; --on-accent:#06262e;
+  --green:#3bb8d0; --bg:#eef8fb; --surface:#ffffff; --text:#0f2b35; --on-accent:#06262e; --pink:#ff5fa8;
   --raise:color-mix(in srgb,var(--surface) 94%,#fff);
   --line:color-mix(in srgb,var(--text) 11%,var(--bg));
   --muted:color-mix(in srgb,var(--text) 58%,var(--bg));
@@ -43,7 +43,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1;letter-spacing:-.01em}
-.label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.label{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--pink,var(--green))}
 .muted{color:var(--muted)} .small{font-size:14px} .mono{font-family:var(--mono)}
 
 .ruo-bar{background:var(--green-deep);color:color-mix(in srgb,#fff 88%,var(--green));font:500 12px/1.4 var(--mono);letter-spacing:.03em;text-align:center;overflow:hidden;position:relative}
@@ -90,12 +90,12 @@ nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;align-items:center}
 nav a{font-weight:500;color:var(--muted);padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:color .3s ease,border-color .3s ease,box-shadow .3s ease,background-color .3s ease,text-shadow .3s ease}
 nav a:hover,nav a:focus-visible{color:var(--text);border-color:var(--glow);background:var(--green-tint);box-shadow:0 0 0 1px var(--glow-soft),0 0 22px -4px var(--glow);text-shadow:0 0 14px var(--glow)}
 nav a.on{color:var(--text);border-color:var(--line)}
-.navnew{display:inline-block;margin-left:6px;padding:2px 6px 1px;border:1px solid var(--green);border-radius:999px;color:var(--green);font:700 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;vertical-align:2px;box-shadow:0 0 10px -3px var(--glow);text-shadow:0 0 8px var(--glow-soft)}
+.navnew{display:inline-block;margin-left:6px;padding:2px 6px 1px;border:1px solid var(--pink,var(--green));border-radius:999px;color:var(--pink,var(--green));font:700 9px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;vertical-align:2px;box-shadow:0 0 10px -3px var(--glow);text-shadow:0 0 8px var(--glow-soft)}
 body.fx .navnew{animation:newpulse 2.6s ease-in-out infinite}
 @keyframes newpulse{50%{box-shadow:0 0 14px -1px var(--glow)}}
 .cartlink{display:flex;align-items:center;gap:8px;border-color:var(--line)!important;color:var(--text)!important;margin-left:6px}
 .cartlink:hover{border-color:var(--glow)!important}
-.cartlink b{background:var(--green);color:var(--on-accent);font:600 12px/1 var(--mono);border-radius:999px;padding:4px 7px}
+.cartlink b{background:var(--pink,var(--green));color:#fff;font:600 12px/1 var(--mono);border-radius:999px;padding:4px 7px}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--green);border-radius:var(--r-sm);padding:12px 22px;font-weight:600;background:var(--green);color:var(--on-accent);transition:filter .2s,border-color .2s,box-shadow .3s}
 .btn:hover{filter:brightness(1.1);box-shadow:0 0 22px -6px var(--glow)}
@@ -245,7 +245,7 @@ body.fx .cardbtn::after{display:none}
 .card h3{font:600 16px/1.3 var(--body)}
 .price{font:500 15px var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .card .sub{font-size:13px;color:var(--muted)}
-.badge{display:inline-block;align-self:flex-start;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--green);color:var(--on-accent)}
+.badge{display:inline-block;align-self:flex-start;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--pink,var(--green));color:#fff;color:var(--on-accent)}
 .thumb{position:relative}
 .thumb .badge{position:absolute;top:10px;left:10px;z-index:1}
 .ruo-tag{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
@@ -355,6 +355,8 @@ details p{margin:10px 0 0}
 .home-extra{border-top:1px solid var(--line)}
 .home-extra .sec{max-width:72ch}
 .home-extra .sec-img{max-width:none}
+.home-extra .sec.wide{max-width:none}
+.home-extra .sec.wide + .sec.wide{margin-top:56px}
 .related{margin-top:64px}
 /* customer accounts */
 .acct{max-width:460px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;gap:16px}
@@ -721,6 +723,95 @@ body.hol .hol-greet:not([hidden]){display:flex}
 body[data-holiday="christmas"] .hol-greet svg,body[data-holiday="hanukkah"] .hol-greet svg{animation:holSpin 9s linear infinite;color:#fff}
 @keyframes holSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.hol-bulb,.hol-flag,.hol-greet svg{animation:none!important}}
+
+/* ---------- extra sections: stats, steps, checklist, benefits, dispatch, COA lookup, newsletter, request form ---------- */
+.sec-stats .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stats > div{padding:22px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.stats b{display:block;font:700 clamp(26px,3vw,36px)/1.05 var(--display);color:var(--text)}
+.stats span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:st}
+.steps > div{position:relative;padding:22px 20px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.steps > div::before{counter-increment:st;content:counter(st);display:grid;place-items:center;width:34px;height:34px;margin-bottom:14px;border-radius:50%;background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink);font:700 15px var(--display)}
+.steps b,.checks b,.perks b{display:block;font:600 17px/1.3 var(--display);color:var(--text)}
+.steps p,.checks p,.perks p{margin:6px 0 0;color:var(--muted);font-size:14.5px;line-height:1.55}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 22px}
+.checks > div{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.checks i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.perks > div{padding:22px 20px;border-radius:var(--r-lg);background:linear-gradient(160deg,color-mix(in srgb,var(--green) 10%,var(--surface)),var(--surface));border:1px solid var(--line)}
+.perks > div:nth-child(3n+2){background:linear-gradient(160deg,color-mix(in srgb,var(--pink) 9%,var(--surface)),var(--surface))}
+.sec-intro{max-width:64ch;margin:-4px 0 18px;color:var(--muted)}
+.dispatch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:stretch}
+.cd-box{padding:24px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--pink) 35%,var(--line));background:linear-gradient(150deg,color-mix(in srgb,var(--pink) 10%,var(--surface)),var(--surface))}
+.cd-box small{display:block;color:var(--muted);font-size:14px}
+.cd-time{display:flex;gap:8px;margin:12px 0 8px}
+.cd-time span{display:grid;justify-items:center;min-width:64px;padding:10px 8px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--line);font:700 30px/1 var(--mono);color:var(--pink)}
+.cd-time span em{font:500 11px/1.6 var(--body);font-style:normal;color:var(--muted);margin-top:4px}
+.cd-note{font-weight:600;color:var(--text)}
+.track{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;padding:24px 20px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);align-content:center}
+.track > div{position:relative;display:grid;justify-items:center;text-align:center;gap:10px;font-size:14px;color:var(--muted)}
+.track > div::before{content:"";position:absolute;top:13px;left:-50%;right:50%;height:2px;background:var(--line)}
+.track > div:first-child::before{display:none}
+.track > div.on::before{background:var(--green)}
+.track i{position:relative;z-index:1;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--surface);color:transparent;font-style:normal}
+.track > div.on i{border-color:var(--green);background:var(--green);color:var(--on-accent)}
+.track > div.now i{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 18%,transparent)}
+.track b{color:var(--text);font-weight:600}
+@media (max-width:760px){.dispatch{grid-template-columns:1fr}.cd-time span{min-width:0;flex:1;font-size:24px}}
+.lookup{display:grid;gap:14px}
+.lookup form{display:flex;gap:10px;flex-wrap:wrap}
+.lookup input{flex:1 1 260px;min-height:48px}
+.lookup-count{display:flex;gap:28px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.lookup-count b{display:block;font:700 26px/1.1 var(--display);color:var(--text)}
+.lookup-res{display:grid;gap:10px}
+.lookup-res .coa-link{margin:0}
+.nl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;padding:30px;border-radius:var(--r-lg);background:linear-gradient(120deg,color-mix(in srgb,var(--green) 14%,var(--surface)),color-mix(in srgb,var(--pink) 10%,var(--surface)));border:1px solid var(--line)}
+.nl h2{margin:0 0 6px}
+.nl p{margin:0;color:var(--muted)}
+.nl form{display:flex;gap:10px;flex-wrap:wrap}
+.nl input{flex:1 1 220px;min-height:48px}
+@media (max-width:760px){.nl{grid-template-columns:1fr;padding:22px}}
+.req-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:24px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface)}
+.req-form label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.req-form .full{grid-column:1/-1}
+.req-form input,.req-form textarea{width:100%}
+@media (max-width:640px){.req-form{grid-template-columns:1fr}}
+.sec-msg{font-weight:600}.sec-msg.ok{color:var(--green)}.sec-msg.bad{color:#d4455a}
+/* cover: product thumbnails and perks */
+.hero-thumbs{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.hero-thumbs a{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 80%,transparent);font-size:13px;font-weight:600;color:var(--text);transition:border-color .2s,transform .2s}
+.hero-thumbs a:hover{border-color:var(--pink);transform:translateY(-2px)}
+.hero-thumbs i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--green) 14%,var(--surface));color:var(--green);font:700 11px var(--mono);font-style:normal}
+.hero-thumbs img{width:100%;height:100%;object-fit:cover}
+.hero-perks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.hero-perks li{display:flex;align-items:center;gap:8px}
+.hero-perks li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px color-mix(in srgb,var(--pink) 18%,transparent)}
+.hero-spot::after{content:"";position:absolute;right:6%;top:18%;width:38vw;height:38vw;max-width:520px;max-height:520px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--pink) 22%,transparent),transparent 68%);filter:blur(10px)}
+/* cart: free shipping progress */
+.freebar{display:grid;gap:8px;margin:6px 0 16px;padding:14px 16px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--surface);font-size:14px}
+.freebar .bar{height:8px;border-radius:999px;background:color-mix(in srgb,var(--text) 8%,transparent);overflow:hidden}
+.freebar .bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--green),var(--pink));transition:width .5s}
+.freebar.done{color:var(--green);font-weight:600}
+/* checkout: shipment protection */
+.prot{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer}
+.prot:has(input:checked){border-color:var(--green);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.prot input{margin-top:3px;width:18px;height:18px;accent-color:var(--green)}
+.prot b{display:block}.prot small{color:var(--muted)}
+.prot .pp{margin-left:auto;font-weight:600;white-space:nowrap}
+/* footer: payment badges */
+.paybadges{display:flex;flex-wrap:wrap;gap:6px}
+.paybadges span{padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font:600 11px var(--mono);letter-spacing:.04em;color:var(--muted)}
+.billnote{flex-basis:100%;font-size:12px;color:var(--muted)}
+/* chat button */
+.chatbtn{position:fixed;right:18px;bottom:18px;z-index:58;display:flex;align-items:center;gap:8px;padding:12px 18px 12px 14px;border:0;border-radius:999px;background:var(--pink);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px -10px var(--pink);cursor:pointer}
+.chatbtn[hidden],.chatbox[hidden]{display:none}
+.chatbox{position:fixed;right:18px;bottom:80px;z-index:58;width:min(340px,calc(100vw - 36px));padding:20px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:0 24px 60px -20px rgba(0,0,0,.35);display:grid;gap:10px}
+.chatbox h3{margin:0;font-size:18px}
+.chatbox p{margin:0;color:var(--muted);font-size:14px}
+.chatbox a{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:var(--r-md);border:1px solid var(--line);font-weight:600}
+.chatbox a:hover{border-color:var(--pink)}
+.chatbox .x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:22px;color:var(--muted);cursor:pointer}
+body.chat-on .toast{bottom:84px}
 </style>
 <style id="customCss"></style>
 </head>
@@ -740,10 +831,12 @@ body[data-holiday="christmas"] .hol-greet svg,body[data-holiday="hanukkah"] .hol
     <section class="hero"><div class="hero-spot" aria-hidden="true"></div><div class="wrap hero-in" id="heroIn">
       <div class="hero-copy">
         <span class="hol-greet" id="holGreet" hidden><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"></svg><span class="hol-greet-t"></span></span>
+        <div class="hero-thumbs" id="heroThumbs" hidden></div>
         <span class="label" id="heroEyebrow"></span>
         <h1 id="heroTitle"></h1>
         <p id="heroText"></p>
         <div class="ctas" id="heroButtons"></div>
+        <ul class="hero-perks" id="heroPerks" hidden></ul>
       </div>
       <figure class="hero-media enter" id="heroMedia" hidden><div class="hero-anim" id="heroAnim"><a id="heroLink" class="hero-link"><img id="heroImg" alt=""></a></div><div class="hero-layers" id="heroLayers"></div></figure>
     </div></section>
@@ -808,6 +901,8 @@ body[data-holiday="christmas"] .hol-greet svg,body[data-holiday="hanukkah"] .hol
 
 <section class="disclaimer" id="disclaimerSec" aria-label="Disclaimer"><div class="wrap"><strong id="disclaimerTitle"></strong> <span id="disclaimerText"></span></div></section>
 
+<button type="button" class="chatbtn" id="chatBtn" hidden aria-expanded="false" aria-controls="chatBox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span id="chatBtnT"></span></button>
+<div class="chatbox" id="chatBox" hidden role="dialog" aria-labelledby="chatTitle"><button type="button" class="x" id="chatX" aria-label="Close">×</button><h3 id="chatTitle"></h3><p id="chatText"></p><div id="chatLinks" style="display:grid;gap:8px"></div></div>
 <footer>
   <div class="wrap foot" id="foot"></div>
 </footer>
@@ -842,7 +937,7 @@ window.RL = (() => {
     seoTitle: 'MIRA Research',
     seoDescription: 'Research compounds for laboratory use only.',
     logo: '',
-    colors: { accent: '#3bb8d0', bg: '#eef8fb', surface: '#ffffff', text: '#0f2b35' },
+    colors: { accent: '#3bb8d0', bg: '#eef8fb', surface: '#ffffff', text: '#0f2b35', pink: '#ff5fa8' },
     announcement: 'All products are sold for laboratory research use only. Not for human or veterinary use.',
     showAnnouncement: true, bannerScroll: true, bannerDir: 'ltr', bannerSpeed: 45,
     heroEyebrow: 'Research compounds',
@@ -902,6 +997,11 @@ window.RL = (() => {
     customCss: '',
     maintenance: { enabled: false, title: "We'll be right back", text: 'The store is being updated. Please check back soon.' },
     homeSections: [],
+    heroThumbs: { enabled: true, count: 5 },
+    heroPerks: [],
+    payBadges: [],
+    billingNote: '',
+    chat: { enabled: false, label: 'Chat with us', title: 'How can we help?', text: 'Questions about an order, a lot or a bulk quote? Reach us here and we usually reply within one business day.', email: true, phone: '', sms: '', link: '', linkLabel: '' },
     footerLinks: { title: 'More', links: [] },
     product: { cardButton: true, showSku: true, showSubline: true, showBreadcrumb: true, showSpecs: true, related: true, relatedTitle: 'You may also like', specLabels: { sku: 'SKU', size: 'Size', form: 'Form', purity: 'Purity', cas: 'CAS number' } },
     sortLabels: { featured: 'Featured', az: 'Name A–Z', low: 'Price: low to high', high: 'Price: high to low' },
@@ -950,6 +1050,8 @@ window.RL = (() => {
       dropText: 'Drag your receipt here, or click to choose a file', requireProof: true,
       noteLabel: 'Order note (optional)', placeOrder: 'Place order', orderPrefix: 'RL',
       flatRate: 0, freeOver: 0, freeLabel: 'Free',
+      protection: { enabled: false, label: 'Shipment protection', text: 'Covers loss, theft and damage in transit.', type: 'pct', amount: 3, min: 1.5, preselect: false },
+      freeBar: true, freeBarText: 'You are {amount} away from free shipping.', freeBarDone: 'Your order ships free.',
       intlNotice: 'International orders: customs duties, taxes and fees are set by your country and paid by you when the package arrives. Delivery times do not include time held at customs.',
       intlAttest: 'I confirm these products can be legally imported into {country}, and I am responsible for any customs duties, taxes and fees.',
       noShipCountry: 'We don\'t have a shipping option for {country} yet.',
@@ -1199,7 +1301,7 @@ RL.US_STATES = 'AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Col
 </script>
 
 <!-- STORE DATA: the admin panel rewrites everything between these markers -->
-<script id="store-data" type="application/json">{"site":{"brand":"MIRA Research","announcement":"All products are sold for laboratory research use only. Not for human or veterinary use.","heroEyebrow":"Research compounds","heroTitle":"Research materials, documented batch by batch.","heroText":"Analytical-grade compounds supplied to qualified researchers, for research use only","contactEmail":"","businessAddress":"Business address, City, State ZIP","categories":[],"seoTitle":"MIRA Research · Research compounds","seoDescription":"Research compounds for laboratory use only.","logo":"","colors":{"accent":"#3bb8d0","bg":"#eef8fb","surface":"#ffffff","text":"#0f2b35"},"showAnnouncement":true,"heroImage":"","heroImageAlt":"","heroButtons":[{"label":"Browse catalog","link":"#shop","style":"primary"},{"label":"About us","link":"#about","style":"ghost"}],"facts":[{"title":"Third-party tested","text":"COA available for each lot"},{"title":"Ships in 1 business day","text":"Orders before 2 PM ET ship same day"},{"title":"Research use only","text":"Sold to adults 21+ for lab use"},{"title":"US shipping","text":"Worldwide shipping coming soon"}],"showFeatured":true,"featuredEyebrow":"Catalog","featuredTitle":"Featured compounds","viewAllLabel":"View all","shopNavLabel":"Shop","showShopInNav":true,"shopEyebrow":"Catalog","shopTitle":"All products","footerHeadings":{"shop":"Shop","info":"Info","legal":"Legal"},"copyright":"MIRA Research. All rights reserved.","footerNote":"For laboratory research use only.","showDisclaimer":true,"disclaimerTitle":"Research use only.","disclaimer":"All products listed on this site are intended for laboratory research purposes only. They are not intended for human or veterinary use, are not drugs, food or dietary supplements, and are not intended to diagnose, treat, cure or prevent any disease. Statements have not been evaluated by the FDA. Purchasers must be 21 or older.","gate":{"enabled":true,"title":"Research use only","text1":"This website sells chemical compounds for laboratory research. Products are not for human or veterinary use and are not intended to diagnose, treat, cure or prevent any disease.","text2":"To continue, confirm that you are 21 or older and agree to use products only for lawful laboratory research.","yes":"I am 21+ and agree","leave":"Leave site","check1":"I confirm that I am 21 years of age or older.","check2":"I understand that all products are sold for laboratory research use only and are not for human or veterinary use.","enter":"Enter MIRA Research","small":"By entering this site you agree to our Terms of Service and Privacy Policy.","footer":"Not 21 or not here for research?","exit":"Exit","leaveUrl":"https://www.google.com"},"productNoticeTitle":"For laboratory research use only.","productNotice":"Not for human or veterinary use. Not a drug, food, cosmetic or dietary supplement. Not intended to diagnose, treat, cure or prevent any disease.","cardTag":"Research use only","attest":"I am 21 or older and a qualified researcher. I understand these products are for laboratory research use only and are not for human or veterinary use, and I have read the Terms of Sale.","labels":{"addToCart":"Add to cart","outOfStock":"Out of stock","inStock":"In stock","added":"Added to cart","coaTitle":"Certificate of analysis","coaAvailable":"Third-party test results for the current lot","coaPending":"COA pending for the current lot","viewCoa":"View COA","description":"Description","noImage":"NO IMAGE","search":"Search name or SKU","cartNav":"Cart","cartEyebrow":"Order","cartTitle":"Your cart","cartEmpty":"Your cart is empty.","browse":"Browse the catalog","subtotal":"Subtotal","shipping":"Shipping","shippingValue":"Calculated at checkout","total":"Estimated total","checkout":"Proceed to checkout","remove":"Remove","emptyCatalog":"Products will appear here once they are published.","noMatch":"No products match that search.","notFound":"That product isn't available.","allCategories":"All","chooseOption":"Choose option","showLess":"Show less","priceFrom":"From"},"currency":"$","favicon":"data:image/png;base64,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","announcementLink":"","theme":{"displayFont":"Manrope","bodyFont":"Inter","baseSize":16,"radius":"round","gridCols":4,"logoHeight":24,"stickyHeader":true,"heroGlow":true,"heroImageSide":"right","effects":true,"bgNet":true,"bgNetLevel":"subtle"},"customCss":"","maintenance":{"enabled":false,"title":"We'll be right back","text":"The store is being updated. Please check back soon."},"homeSections":[],"footerLinks":{"title":"More","links":[]},"product":{"showSku":true,"showSubline":true,"showBreadcrumb":true,"showSpecs":true,"related":true,"relatedTitle":"You may also like","specLabels":{"sku":"SKU","size":"Size","form":"Form","purity":"Purity","cas":"CAS number"},"cardButton":true},"sortLabels":{"featured":"Featured","az":"Name A–Z","low":"Price: low to high","high":"Price: high to low"},"accounts":{"enabled":false,"firebase":"","google":true,"email":true,"requireForCheckout":false,"adminEmails":"","navLabel":"Sign in","signedInLabel":"Account","signInTitle":"Sign in","createTitle":"Create an account","intro":"Sign in to save your details and check out faster.","googleButton":"Continue with Google","attest":"I am 21 or older and will use products only for lawful laboratory research.","accountTitle":"Your account","addressTitle":"Shipping address","checkoutPrompt":"Please sign in or create an account to check out."},"checkoutNote":"Checkout is not connected yet. Connect your payment processor to accept orders.","shipping":{"notice":"We currently ship within the United States only. Worldwide shipping is coming soon!","showInBanner":true,"showInFooter":true,"showInCart":true},"checkout":{"formEmail":"","eyebrow":"Checkout","title":"Checkout","contactTitle":"Contact","shippingTitle":"Shipping address","paymentTitle":"Payment method","proofTitle":"Proof of payment","memoHint":"Send the exact total and put your order number {order} in the payment note.","proofHelp":"After you send payment, upload a screenshot or PDF of the receipt.","dropText":"Drag your receipt here, or click to choose a file","requireProof":true,"noteLabel":"Order note (optional)","placeOrder":"Place order","orderPrefix":"RL","flatRate":"12.99","freeOver":"0","freeLabel":"Free","notReady":"Online ordering opens soon. In the meantime, email {email} to place an order.","noMethods":"No payment methods are available right now. Please email {email} to order.","confirmTitle":"Order received","confirmText":"Thank you! We will verify your payment and email you when your order ships, usually within one business day.","autoresponse":true,"autoresponseText":"Thanks for your order! We received it and will verify your payment shortly. We will email you again when it ships.","captcha":true,"shipMethodTitle":"Shipping method","intlNotice":"International orders: customs duties, taxes and fees are set by your country and paid by you when the package arrives. Delivery times do not include time held at customs.","intlAttest":"I confirm these products can be legally imported into {country}, and I am responsible for any customs duties, taxes and fees.","noShipCountry":"We don't have a shipping option for {country} yet.","trackTitle":"Order status","trackIntro":"Bookmark this page to check on your order any time.","trackButton":"Track your order","statusLabels":{"new":"Order received","verified":"Payment verified","shipped":"Shipped","delivered":"Delivered","cancelled":"Cancelled"},"statusText":{"new":"We received your order and will verify your payment shortly.","verified":"Your payment is verified. Your order is being packed.","shipped":"Your order is on its way.","delivered":"Your order was delivered.","cancelled":"This order was cancelled. Contact us if you have questions."}},"paymentMethods":[{"id":"pm1","enabled":true,"name":"Zelle","icon":"","description":"Instant bank transfer","instructions":"Send the exact total using Zelle to the details below.","details":[{"label":"Send to","value":"(317) 515-2293"},{"label":"Name on Account","value":"Seth Davis"}],"adjustPct":0,"requireProof":true},{"id":"pm2","enabled":false,"name":"Cash App","icon":"","description":"Pay with Cash App","instructions":"Send the exact total to the $Cashtag below.","details":[{"label":"$Cashtag","value":""}],"adjustPct":0,"requireProof":true},{"id":"pm3","enabled":false,"name":"Bitcoin","icon":"","description":"Pay with BTC","instructions":"Send the total in BTC to the address below. Use the exchange rate at the time you pay.","details":[{"label":"BTC address","value":""}],"adjustPct":0,"requireProof":true}],"shippingOptions":[{"id":"sh1","enabled":true,"name":"Standard shipping","description":"","days":"3–5 business days","price":12.99,"freeOver":0,"where":"us"},{"id":"shi1","enabled":true,"where":"intl","name":"International shipping","description":"USPS Priority Mail International","days":"6–10 business days, plus customs","price":39.99,"freeOver":0},{"id":"shi2","enabled":true,"where":"intl","name":"International express","description":"DHL Express","days":"3–5 business days, plus customs","price":79.99,"freeOver":0}],"bannerScroll":true,"bannerDir":"rtl","bannerSpeed":45,"heroImageLink":"","heroImagePhone":false,"heroImageStyle":"float","heroImageAnim":"float","heroImageScale":100,"heroImageX":0,"heroImageY":0,"heroImageSpeed":"normal","heroImageGlow":"medium","heroImageMouse":"none","heroImageShine":false,"heroImageRotate":0,"heroLayers":[],"homeOffsets":{},"holiday":{"mode":"off","logoTree":true,"particles":false,"amount":"medium","lights":true,"dots":true,"fireworks":true,"showGreeting":true,"greeting":""},"stats":{"enabled":true},"affiliates":{"enabled":false,"budget":20,"autoApprove":false,"cookieDays":30,"splitMode":"choose","fixedCommission":10,"minCommission":0,"maxCommission":"","minPayout":25,"networkEnabled":true,"networkPct":5,"partnerApplied":"Partner discount applied: {pct}% off","showInNav":true,"showInFooter":true,"navLabel":"Affiliates","navBadge":"New","title":"Affiliate program","intro":"Share MIRA Research with your audience. Every order placed with your link or code earns you a commission, and your customers get a discount.","terms":"Commissions are earned on the order subtotal after discounts, excluding shipping, once the order is paid. Cancelled or refunded orders do not earn commission. You may not use your own code, bid on our brand name in ads, or make medical or health claims about our products. We may suspend accounts that break these rules.","payoutNote":"Payouts are sent once your commissions are approved. Tell us where to send them.","codeLabel":"Discount code","codeApplied":"Code {code} applied: {pct}% off"},"emails":{"enabled":false,"publicKey":"","serviceId":"","templateId":"","fromName":"MIRA Research","replyTo":"","confirm":true,"notify":{"enabled":true,"to":"","subject":"New order {order} · {total} · {method}"},"footer":"Questions? Just reply to this email.","messages":{"new":{"subject":"Order {order} received","body":"Hi {name},\n\nThanks for your order! We received it and will verify your payment shortly.\n\n{items}\nTotal: {total} ({method})\n\nCheck your order status any time:\n{track_link}"},"verified":{"subject":"Payment verified for order {order}","body":"Hi {name},\n\nWe verified your payment for order {order}. Your order is being packed and will ship soon.\n\nCheck your order status:\n{track_link}"},"shipped":{"subject":"Order {order} has shipped","body":"Hi {name},\n\nGood news: order {order} is on its way.\n\nCarrier: {carrier}\nTracking number: {tracking}\nTrack your package: {carrier_link}\n\nOrder status:\n{track_link}"},"delivered":{"subject":"Order {order} was delivered","body":"Hi {name},\n\nOrder {order} was delivered. Thank you for ordering from {brand}!\n\nOrder details:\n{track_link}"},"cancelled":{"subject":"Order {order} was cancelled","body":"Hi {name},\n\nOrder {order} was cancelled. If you have questions or think this is a mistake, just reply to this email.\n\nOrder details:\n{track_link}"}}},"countries":{"live":["US"]},"intlSeeded":true},"products":[],"meta":{"savedAt":"2026-12-29T03:27:49.238Z"},"github":{"owner":"clearvault1-stack","repo":"mira","branch":"main"},"pages":[{"id":"rhhqhm3b","slug":"about","title":"About MIRA Research","navLabel":"About","inNav":true,"footer":"info","eyebrow":"About","sections":[{"id":"1e33c7l5","type":"text","heading":"","body":"MIRA Research supplies research compounds to laboratories, universities and qualified independent researchers.\n\nOur products are intended strictly for in-vitro and laboratory research. We do not provide guidance on human or animal use, and we do not sell to anyone who indicates they intend to use our products that way."}]},{"id":"zyy3xwdh","slug":"shipping","title":"Shipping & Returns","navLabel":"Shipping","inNav":false,"footer":"info","eyebrow":"Policies","sections":[{"id":"1z6b5cxq","type":"text","heading":"Shipping","body":"We currently ship within the United States only. Worldwide shipping is coming soon!\n\nOrders placed before 2 PM Eastern on business days ship the same day. Orders placed after that ship the next business day. Domestic delivery typically takes 2–5 business days after shipment. If we cannot ship within the time stated, we will email you with a revised date and give you the option to cancel for a full refund."},{"id":"ijbu8qgj","type":"text","heading":"Returns and refunds","body":"Because of the nature of research materials, opened products cannot be returned. Unopened products in their original sealed packaging may be returned within 30 days of delivery for a full refund of the product price. If an order arrives damaged or incorrect, contact us within 7 days of delivery with photos and we will replace it or refund it at no cost to you."}]},{"id":"vkke9oca","slug":"terms","title":"Terms of Sale & Research Use Policy","navLabel":"Terms","inNav":false,"footer":"legal","eyebrow":"Policies","sections":[{"id":"fkfko3z3","type":"text","heading":"Research use only","body":"All products sold by MIRA Research are intended solely for in-vitro laboratory research and analytical use. They are not drugs, foods, cosmetics or dietary supplements, and they are not intended to diagnose, treat, cure, mitigate or prevent any disease. Products are not for human or veterinary use of any kind."},{"id":"3eob7vz2","type":"text","heading":"Buyer eligibility","body":"By placing an order, you confirm that you are at least 21 years old, that you are purchasing for legitimate research purposes, and that you will handle, store and dispose of products in accordance with applicable laws and accepted laboratory safety practices. You agree not to resell products for human or animal use."},{"id":"mkbzp1ig","type":"text","heading":"Order refusal","body":"We may cancel any order, with a full refund, if we have reason to believe products will be used outside of laboratory research, including when an order or message references personal use, dosing or administration."},{"id":"1316luej","type":"text","heading":"No medical information","body":"Nothing on this website is medical advice. Product descriptions describe chemical and physical characteristics only. Statements on this site have not been evaluated by the Food and Drug Administration."},{"id":"x8n3pkyt","type":"text","heading":"Pricing and availability","body":"Prices are shown in US dollars and do not include shipping or applicable taxes, which are shown before you complete checkout. We correct pricing errors when we find them and will contact you before charging a different price."},{"id":"61hdf9ov","type":"text","heading":"Liability","body":"The buyer assumes all responsibility for the safe handling and use of products. MIRA Research is not liable for any damages resulting from misuse of products or use contrary to this policy."}]},{"id":"xte52zao","slug":"privacy","title":"Privacy Policy","navLabel":"Privacy","inNav":false,"footer":"legal","eyebrow":"Policies","sections":[{"id":"5igtj059","type":"text","heading":"","body":"We collect the information you give us when you place an order or contact us: your name, email, shipping address and order details. Payment details are handled by our payment processor and are not stored on our servers.\n\nWe use this information to process and ship orders, answer your messages and meet legal obligations. We do not sell your personal information.\n\nIf you subscribe to email updates, every email includes a way to unsubscribe, and we process unsubscribe requests within 10 business days.\n\nTo request a copy of your data or ask us to delete it, contact us at the email address shown in the footer."}]}]}</script>
+<script id="store-data" type="application/json">{"site":{"brand":"MIRA Research","announcement":"All products are sold for laboratory research use only. Not for human or veterinary use.","heroEyebrow":"Research compounds","heroTitle":"Research materials, documented batch by batch.","heroText":"Analytical-grade compounds supplied to qualified researchers, for research use only","contactEmail":"","businessAddress":"Business address, City, State ZIP","categories":[],"seoTitle":"MIRA Research · Research compounds","seoDescription":"Research compounds for laboratory use only.","logo":"","colors":{"accent":"#3bb8d0","bg":"#eef8fb","surface":"#ffffff","text":"#0f2b35"},"showAnnouncement":true,"heroImage":"","heroImageAlt":"","heroButtons":[{"label":"Browse catalog","link":"#shop","style":"primary"},{"label":"About us","link":"#about","style":"ghost"}],"facts":[{"title":"Third-party tested","text":"COA available for each lot"},{"title":"Ships in 1 business day","text":"Orders before 2 PM ET ship same day"},{"title":"Research use only","text":"Sold to adults 21+ for lab use"},{"title":"US shipping","text":"Worldwide shipping coming soon"}],"showFeatured":true,"featuredEyebrow":"Catalog","featuredTitle":"Featured compounds","viewAllLabel":"View all","shopNavLabel":"Shop","showShopInNav":true,"shopEyebrow":"Catalog","shopTitle":"All products","footerHeadings":{"shop":"Shop","info":"Info","legal":"Legal"},"copyright":"MIRA Research. All rights reserved.","footerNote":"For laboratory research use only.","showDisclaimer":true,"disclaimerTitle":"Research use only.","disclaimer":"All products listed on this site are intended for laboratory research purposes only. They are not intended for human or veterinary use, are not drugs, food or dietary supplements, and are not intended to diagnose, treat, cure or prevent any disease. Statements have not been evaluated by the FDA. Purchasers must be 21 or older.","gate":{"enabled":true,"title":"Research use only","text1":"This website sells chemical compounds for laboratory research. Products are not for human or veterinary use and are not intended to diagnose, treat, cure or prevent any disease.","text2":"To continue, confirm that you are 21 or older and agree to use products only for lawful laboratory research.","yes":"I am 21+ and agree","leave":"Leave site","check1":"I confirm that I am 21 years of age or older.","check2":"I understand that all products are sold for laboratory research use only and are not for human or veterinary use.","enter":"Enter MIRA Research","small":"By entering this site you agree to our Terms of Service and Privacy Policy.","footer":"Not 21 or not here for research?","exit":"Exit","leaveUrl":"https://www.google.com"},"productNoticeTitle":"For laboratory research use only.","productNotice":"Not for human or veterinary use. Not a drug, food, cosmetic or dietary supplement. Not intended to diagnose, treat, cure or prevent any disease.","cardTag":"Research use only","attest":"I am 21 or older and a qualified researcher. I understand these products are for laboratory research use only and are not for human or veterinary use, and I have read the Terms of Sale.","labels":{"addToCart":"Add to cart","outOfStock":"Out of stock","inStock":"In stock","added":"Added to cart","coaTitle":"Certificate of analysis","coaAvailable":"Third-party test results for the current lot","coaPending":"COA pending for the current lot","viewCoa":"View COA","description":"Description","noImage":"NO IMAGE","search":"Search name or SKU","cartNav":"Cart","cartEyebrow":"Order","cartTitle":"Your cart","cartEmpty":"Your cart is empty.","browse":"Browse the catalog","subtotal":"Subtotal","shipping":"Shipping","shippingValue":"Calculated at checkout","total":"Estimated total","checkout":"Proceed to checkout","remove":"Remove","emptyCatalog":"Products will appear here once they are published.","noMatch":"No products match that search.","notFound":"That product isn't available.","allCategories":"All","chooseOption":"Choose option","showLess":"Show less","priceFrom":"From"},"currency":"$","favicon":"data:image/png;base64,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","announcementLink":"","theme":{"displayFont":"Manrope","bodyFont":"Inter","baseSize":16,"radius":"round","gridCols":4,"logoHeight":24,"stickyHeader":true,"heroGlow":true,"heroImageSide":"right","effects":true,"bgNet":true,"bgNetLevel":"subtle"},"customCss":"","maintenance":{"enabled":false,"title":"We'll be right back","text":"The store is being updated. Please check back soon."},"homeSections":[],"footerLinks":{"title":"More","links":[]},"product":{"showSku":true,"showSubline":true,"showBreadcrumb":true,"showSpecs":true,"related":true,"relatedTitle":"You may also like","specLabels":{"sku":"SKU","size":"Size","form":"Form","purity":"Purity","cas":"CAS number"},"cardButton":true},"sortLabels":{"featured":"Featured","az":"Name A–Z","low":"Price: low to high","high":"Price: high to low"},"accounts":{"enabled":false,"firebase":"","google":true,"email":true,"requireForCheckout":false,"adminEmails":"","navLabel":"Sign in","signedInLabel":"Account","signInTitle":"Sign in","createTitle":"Create an account","intro":"Sign in to save your details and check out faster.","googleButton":"Continue with Google","attest":"I am 21 or older and will use products only for lawful laboratory research.","accountTitle":"Your account","addressTitle":"Shipping address","checkoutPrompt":"Please sign in or create an account to check out."},"checkoutNote":"Checkout is not connected yet. Connect your payment processor to accept orders.","shipping":{"notice":"We currently ship within the United States only. Worldwide shipping is coming soon!","showInBanner":true,"showInFooter":true,"showInCart":true},"checkout":{"formEmail":"","eyebrow":"Checkout","title":"Checkout","contactTitle":"Contact","shippingTitle":"Shipping address","paymentTitle":"Payment method","proofTitle":"Proof of payment","memoHint":"Send the exact total and put your order number {order} in the payment note.","proofHelp":"After you send payment, upload a screenshot or PDF of the receipt.","dropText":"Drag your receipt here, or click to choose a file","requireProof":true,"noteLabel":"Order note (optional)","placeOrder":"Place order","orderPrefix":"RL","flatRate":"12.99","freeOver":"0","freeLabel":"Free","notReady":"Online ordering opens soon. In the meantime, email {email} to place an order.","noMethods":"No payment methods are available right now. Please email {email} to order.","confirmTitle":"Order received","confirmText":"Thank you! We will verify your payment and email you when your order ships, usually within one business day.","autoresponse":true,"autoresponseText":"Thanks for your order! We received it and will verify your payment shortly. We will email you again when it ships.","captcha":true,"shipMethodTitle":"Shipping method","intlNotice":"International orders: customs duties, taxes and fees are set by your country and paid by you when the package arrives. Delivery times do not include time held at customs.","intlAttest":"I confirm these products can be legally imported into {country}, and I am responsible for any customs duties, taxes and fees.","noShipCountry":"We don't have a shipping option for {country} yet.","trackTitle":"Order status","trackIntro":"Bookmark this page to check on your order any time.","trackButton":"Track your order","statusLabels":{"new":"Order received","verified":"Payment verified","shipped":"Shipped","delivered":"Delivered","cancelled":"Cancelled"},"statusText":{"new":"We received your order and will verify your payment shortly.","verified":"Your payment is verified. Your order is being packed.","shipped":"Your order is on its way.","delivered":"Your order was delivered.","cancelled":"This order was cancelled. Contact us if you have questions."}},"paymentMethods":[{"id":"pm1","enabled":true,"name":"Zelle","icon":"","description":"Instant bank transfer","instructions":"Send the exact total using Zelle to the details below.","details":[{"label":"Send to","value":"(317) 515-2293"},{"label":"Name on Account","value":"Seth Davis"}],"adjustPct":0,"requireProof":true},{"id":"pm2","enabled":false,"name":"Cash App","icon":"","description":"Pay with Cash App","instructions":"Send the exact total to the $Cashtag below.","details":[{"label":"$Cashtag","value":""}],"adjustPct":0,"requireProof":true},{"id":"pm3","enabled":false,"name":"Bitcoin","icon":"","description":"Pay with BTC","instructions":"Send the total in BTC to the address below. Use the exchange rate at the time you pay.","details":[{"label":"BTC address","value":""}],"adjustPct":0,"requireProof":true}],"shippingOptions":[{"id":"sh1","enabled":true,"name":"Standard shipping","description":"","days":"3–5 business days","price":12.99,"freeOver":0,"where":"us"},{"id":"shi1","enabled":true,"where":"intl","name":"International shipping","description":"USPS Priority Mail International","days":"6–10 business days, plus customs","price":39.99,"freeOver":0},{"id":"shi2","enabled":true,"where":"intl","name":"International express","description":"DHL Express","days":"3–5 business days, plus customs","price":79.99,"freeOver":0}],"bannerScroll":true,"bannerDir":"rtl","bannerSpeed":45,"heroImageLink":"","heroImagePhone":false,"heroImageStyle":"float","heroImageAnim":"float","heroImageScale":100,"heroImageX":0,"heroImageY":0,"heroImageSpeed":"normal","heroImageGlow":"medium","heroImageMouse":"none","heroImageShine":false,"heroImageRotate":0,"heroLayers":[],"homeOffsets":{},"holiday":{"mode":"off","logoTree":true,"particles":false,"amount":"medium","lights":true,"dots":true,"fireworks":true,"showGreeting":true,"greeting":""},"stats":{"enabled":true},"affiliates":{"enabled":false,"budget":20,"autoApprove":false,"cookieDays":30,"splitMode":"choose","fixedCommission":10,"minCommission":0,"maxCommission":"","minPayout":25,"networkEnabled":true,"networkPct":5,"partnerApplied":"Partner discount applied: {pct}% off","showInNav":true,"showInFooter":true,"navLabel":"Affiliates","navBadge":"New","title":"Affiliate program","intro":"Share MIRA Research with your audience. Every order placed with your link or code earns you a commission, and your customers get a discount.","terms":"Commissions are earned on the order subtotal after discounts, excluding shipping, once the order is paid. Cancelled or refunded orders do not earn commission. You may not use your own code, bid on our brand name in ads, or make medical or health claims about our products. We may suspend accounts that break these rules.","payoutNote":"Payouts are sent once your commissions are approved. Tell us where to send them.","codeLabel":"Discount code","codeApplied":"Code {code} applied: {pct}% off"},"emails":{"enabled":false,"publicKey":"","serviceId":"","templateId":"","fromName":"MIRA Research","replyTo":"","confirm":true,"notify":{"enabled":true,"to":"","subject":"New order {order} · {total} · {method}"},"footer":"Questions? Just reply to this email.","messages":{"new":{"subject":"Order {order} received","body":"Hi {name},\n\nThanks for your order! We received it and will verify your payment shortly.\n\n{items}\nTotal: {total} ({method})\n\nCheck your order status any time:\n{track_link}"},"verified":{"subject":"Payment verified for order {order}","body":"Hi {name},\n\nWe verified your payment for order {order}. Your order is being packed and will ship soon.\n\nCheck your order status:\n{track_link}"},"shipped":{"subject":"Order {order} has shipped","body":"Hi {name},\n\nGood news: order {order} is on its way.\n\nCarrier: {carrier}\nTracking number: {tracking}\nTrack your package: {carrier_link}\n\nOrder status:\n{track_link}"},"delivered":{"subject":"Order {order} was delivered","body":"Hi {name},\n\nOrder {order} was delivered. Thank you for ordering from {brand}!\n\nOrder details:\n{track_link}"},"cancelled":{"subject":"Order {order} was cancelled","body":"Hi {name},\n\nOrder {order} was cancelled. If you have questions or think this is a mistake, just reply to this email.\n\nOrder details:\n{track_link}"}}},"countries":{"live":["US"]},"intlSeeded":true},"products":[],"meta":{"savedAt":"2026-12-29T03:43:48.869Z"},"github":{"owner":"clearvault1-stack","repo":"mira","branch":"main"},"pages":[{"id":"rhhqhm3b","slug":"about","title":"About MIRA Research","navLabel":"About","inNav":true,"footer":"info","eyebrow":"About","sections":[{"id":"1e33c7l5","type":"text","heading":"","body":"MIRA Research supplies research compounds to laboratories, universities and qualified independent researchers.\n\nOur products are intended strictly for in-vitro and laboratory research. We do not provide guidance on human or animal use, and we do not sell to anyone who indicates they intend to use our products that way."}]},{"id":"zyy3xwdh","slug":"shipping","title":"Shipping & Returns","navLabel":"Shipping","inNav":false,"footer":"info","eyebrow":"Policies","sections":[{"id":"1z6b5cxq","type":"text","heading":"Shipping","body":"We currently ship within the United States only. Worldwide shipping is coming soon!\n\nOrders placed before 2 PM Eastern on business days ship the same day. Orders placed after that ship the next business day. Domestic delivery typically takes 2–5 business days after shipment. If we cannot ship within the time stated, we will email you with a revised date and give you the option to cancel for a full refund."},{"id":"ijbu8qgj","type":"text","heading":"Returns and refunds","body":"Because of the nature of research materials, opened products cannot be returned. Unopened products in their original sealed packaging may be returned within 30 days of delivery for a full refund of the product price. If an order arrives damaged or incorrect, contact us within 7 days of delivery with photos and we will replace it or refund it at no cost to you."}]},{"id":"vkke9oca","slug":"terms","title":"Terms of Sale & Research Use Policy","navLabel":"Terms","inNav":false,"footer":"legal","eyebrow":"Policies","sections":[{"id":"fkfko3z3","type":"text","heading":"Research use only","body":"All products sold by MIRA Research are intended solely for in-vitro laboratory research and analytical use. They are not drugs, foods, cosmetics or dietary supplements, and they are not intended to diagnose, treat, cure, mitigate or prevent any disease. Products are not for human or veterinary use of any kind."},{"id":"3eob7vz2","type":"text","heading":"Buyer eligibility","body":"By placing an order, you confirm that you are at least 21 years old, that you are purchasing for legitimate research purposes, and that you will handle, store and dispose of products in accordance with applicable laws and accepted laboratory safety practices. You agree not to resell products for human or animal use."},{"id":"mkbzp1ig","type":"text","heading":"Order refusal","body":"We may cancel any order, with a full refund, if we have reason to believe products will be used outside of laboratory research, including when an order or message references personal use, dosing or administration."},{"id":"1316luej","type":"text","heading":"No medical information","body":"Nothing on this website is medical advice. Product descriptions describe chemical and physical characteristics only. Statements on this site have not been evaluated by the Food and Drug Administration."},{"id":"x8n3pkyt","type":"text","heading":"Pricing and availability","body":"Prices are shown in US dollars and do not include shipping or applicable taxes, which are shown before you complete checkout. We correct pricing errors when we find them and will contact you before charging a different price."},{"id":"61hdf9ov","type":"text","heading":"Liability","body":"The buyer assumes all responsibility for the safe handling and use of products. MIRA Research is not liable for any damages resulting from misuse of products or use contrary to this policy."}]},{"id":"xte52zao","slug":"privacy","title":"Privacy Policy","navLabel":"Privacy","inNav":false,"footer":"legal","eyebrow":"Policies","sections":[{"id":"5igtj059","type":"text","heading":"","body":"We collect the information you give us when you place an order or contact us: your name, email, shipping address and order details. Payment details are handled by our payment processor and are not stored on our servers.\n\nWe use this information to process and ship orders, answer your messages and meet legal obligations. We do not sell your personal information.\n\nIf you subscribe to email updates, every email includes a way to unsubscribe, and we process unsubscribe requests within 10 business days.\n\nTo request a copy of your data or ask us to delete it, contact us at the email address shown in the footer."}]}]}</script>
 <!-- /STORE DATA -->
 
 
@@ -1594,6 +1696,11 @@ label.inline{display:flex;align-items:center;gap:8px}
         <p class="muted small" id="custNote" style="margin:0">Only emails listed under "Admin emails" (and in your Firestore rules) can see customers.</p>
         <div class="tablewrap"><table class="tbl"><thead><tr><th>Name</th><th>Email</th><th>Sign-in</th><th>Joined</th><th>Last sign-in</th><th>Address</th></tr></thead><tbody id="custRows"><tr class="empty"><td colspan="6">Not loaded yet.</td></tr></tbody></table></div>
       </div>
+          <div class="panel stack" style="margin-top:20px">
+        <div class="row between"><h2>Newsletter signups &amp; requests</h2><div class="row"><button class="btn ghost small" id="leadExport" type="button" hidden>Download CSV</button><button class="btn small" id="leadLoad" type="button">Load</button></div></div>
+        <p class="muted small" id="leadNote" style="margin:0">Newsletter signups and bulk-order requests from your pages. Uses the same sign-in as Customers.</p>
+        <div class="tablewrap"><table class="tbl"><thead><tr><th>Date</th><th>Type</th><th>Name</th><th>Email</th><th>Details</th></tr></thead><tbody id="leadRows"><tr class="empty"><td colspan="5">Press Load to see them.</td></tr></tbody></table></div>
+      </div>
     </section>
 
     <section data-panel="affiliates" hidden>
@@ -1749,6 +1856,7 @@ label.inline{display:flex;align-items:center;gap:8px}
         <label>Purity<input id="e_purity" maxlength="40" placeholder="≥99%"></label>
         <label>Form<input id="e_form" maxlength="80" placeholder="Lyophilized powder"></label>
         <label>CAS number<input id="e_cas" maxlength="40"></label>
+        <label>Lot / batch number<input id="e_lot" maxlength="40" placeholder="MR-2601-A"></label>
         <label>Badge (optional)<input id="e_badge" maxlength="24" placeholder="New"></label>
         <label>Status<select id="e_status"><option value="draft">Draft (hidden)</option><option value="active">Active (visible)</option></select></label>
       </div>
@@ -2168,7 +2276,7 @@ label.inline{display:flex;align-items:center;gap:8px}
   $('#newProd').onclick = () => openEditor(null);
 
   // ---------- editor ----------
-  const F = ['sku', 'name', 'price', 'stock', 'category', 'size', 'purity', 'form', 'cas', 'badge', 'status', 'short', 'description'];
+  const F = ['sku', 'name', 'price', 'stock', 'category', 'size', 'purity', 'form', 'cas', 'lot', 'badge', 'status', 'short', 'description'];
   let draftImages = [], draftCoa = null, draftVars = [], mergeIds = [], draftSplit = [];
   function readVars() {
     return $$('#vRows .vrowx:not(.vhead)').map(r => { const [l, k, pr, st] = $$('input', r); return { id: r.dataset.vid, label: l.value.trim(), sku: k.value, price: pr.value, stock: st.value }; });
@@ -2340,7 +2448,7 @@ label.inline{display:flex;align-items:center;gap:8px}
     const p = editing || { id: uid(), createdAt: new Date().toISOString() };
     Object.assign(p, {
       sku, name: f.name.trim(), price: toPrice(f.price), stock: toInt(f.stock), category: f.category, size: f.size.trim(),
-      purity: f.purity.trim(), form: f.form.trim(), cas: f.cas.trim(), status: f.status === 'active' ? 'active' : 'draft',
+      purity: f.purity.trim(), form: f.form.trim(), cas: f.cas.trim(), lot: (f.lot || '').trim(), status: f.status === 'active' ? 'active' : 'draft',
       featured: f.featured, badge: (f.badge || '').trim(), short: f.short.trim(), description: f.description.trim(), specs: f.specs,
       images: draftImages, coa: draftCoa, updatedAt: new Date().toISOString(),
       variants: vars.map(v => ({ id: v.id, label: v.label, sku: v.sku, price: v.price, stock: v.stock })), variantLabel: ($('#e_variantLabel').value || '').trim(),
@@ -2636,6 +2744,8 @@ label.inline{display:flex;align-items:center;gap:8px}
   const NEW = {
     'site.heroLayers': () => ({ id: RL.uid(), src: '', alt: '', anim: 'float', speed: 'normal', x: 80, y: 20, size: 25, delay: 0, layer: 'front', opacity: 100, glow: 'soft', mouse: 'none', shine: false, link: '', rotate: 0, hue: 0, tint: 0, sat: 100, bright: 100, contrast: 100 }),
     'site.heroButtons': () => ({ label: 'New button', link: '#shop', style: 'ghost' }),
+    'site.heroPerks': () => ({ text: 'New perk' }),
+    'site.payBadges': () => ({ text: 'Visa' }),
     'site.facts': () => ({ title: 'New point', text: '' }),
     'site.categories': () => 'New category',
     'site.footerLinks.links': () => ({ label: 'New link', link: 'https://' }),
@@ -2648,13 +2758,23 @@ label.inline{display:flex;align-items:center;gap:8px}
     if (kind === 'faq') return { id, type: 'faq', heading: 'Questions', items: [{ q: 'Question', a: 'Answer' }] };
     if (kind === 'button') return { id, type: 'button', label: 'Shop now', link: '#shop', style: 'primary' };
     if (kind === 'email') return { id, type: 'email', heading: 'Contact', body: 'Email us and we will reply within one business day.' };
+    const it = (a) => a.map(([title, text]) => ({ title, text }));
+    if (kind === 'stats') return { id, type: 'stats', heading: '', body: '', items: [{ value: 'Every lot', text: 'tested by an independent lab' }, { value: '2 PM ET', text: 'same-day shipping cutoff' }, { value: 'Encrypted', text: 'secure checkout' }] };
+    if (kind === 'steps') return { id, type: 'steps', heading: 'How it works', body: '', items: it([['Step one', ''], ['Step two', ''], ['Step three', '']]) };
+    if (kind === 'checklist') return { id, type: 'checklist', heading: 'What is included', body: '', items: it([['Item', 'Short description']]) };
+    if (kind === 'perks') return { id, type: 'perks', heading: 'Why order from us', body: '', items: it([['Benefit', 'Short description']]) };
+    if (kind === 'dispatch') return { id, type: 'dispatch', heading: 'Same-day dispatch', body: '', cutoff: '14:00', weekendCutoff: '', tz: 'America/New_York', tzLabel: 'ET', countLabel: 'Order within', items: it([['Order placed', ''], ['Packed', ''], ['Shipped', ''], ['Delivered', '']]) };
+    if (kind === 'coalookup') return { id, type: 'coalookup', heading: 'Look up a certificate', body: 'Type the lot number from your vial label, or a product name or SKU.', placeholder: 'Lot number, product name or SKU', button: 'Find certificate', showCounts: true };
+    if (kind === 'newsletter') return { id, type: 'newsletter', heading: 'Get restock and new product alerts', body: 'One short email when new lots land. No spam.', button: 'Subscribe', thanks: 'Thanks, you are on the list.' };
+    if (kind === 'inquiry') return { id, type: 'inquiry', heading: 'Request a quote', body: '', kind: 'Bulk order request', button: 'Request a quote', thanks: 'Thanks. We will email you a quote within one business day.', itemsLabel: 'Products and quantities', itemsPh: 'e.g. product name × quantity' };
     return { id, type: 'text', heading: '', body: '' };
   }
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-list]'); if (!b) return;
     const path = b.dataset.list, arr = getPath(data, path), i = +b.dataset.i, act = b.dataset.act;
     if (!Array.isArray(arr)) return;
-    if (act === 'add') arr.push(path.endsWith('.sections') || path === 'site.homeSections' ? newSection(b.dataset.kind) : path.endsWith('.items') ? { q: 'Question', a: 'Answer' } : path.endsWith('.details') ? { label: 'Label', value: '' } : NEW[path]());
+    const ptype = path.endsWith('.items') ? (getPath(data, path.slice(0, -6)) || {}).type : '';
+    if (act === 'add') arr.push(path.endsWith('.sections') || path === 'site.homeSections' ? newSection(b.dataset.kind) : path.endsWith('.items') ? (ptype === 'stats' ? { value: 'Value', text: 'label' } : ptype && ptype !== 'faq' ? { title: 'New item', text: '' } : { q: 'Question', a: 'Answer' }) : path.endsWith('.details') ? { label: 'Label', value: '' } : NEW[path]());
     if (act === 'up' && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
     if (act === 'down' && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
     if (act === 'del') { if (!(await confirmBox('Delete this item?'))) return; arr.splice(i, 1); }
@@ -2721,6 +2841,8 @@ label.inline{display:flex;align-items:center;gap:8px}
           <div class="fields">${fld('Layer', lp + '.layer', { type: 'select', options: [['front', 'In front of the cover image'], ['back', 'Behind the cover image']] })}${fld('Opacity (0–100)', lp + '.opacity', { hint: '100 = fully solid, 50 = half see-through' })}</div>
           ${fld('Description (for screen readers, optional)', lp + '.alt')}`,
         { tag: (it) => `${it.src ? '🖼 ' : ''}${(HERO_ANIMS.find(a => a[0] === it.anim) || ['', 'Image'])[1]} · ${it.layer === 'back' ? 'behind' : 'in front'}`, adds: [['Add image', '']] }), { wide: true }) +
+      panel('Cover extras', fld('Show product thumbnails above the cover heading', 'site.heroThumbs.enabled', { type: 'checkbox' }) + fld('How many', 'site.heroThumbs.count', { type: 'number', hint: 'Featured products first. Up to 8.' }) +
+        `<span class="lbl">Perks under the cover buttons</span>` + listItems('site.heroPerks', (pp) => fld('Perk', pp + '.text'), { tag: (x) => x.text || 'Perk', adds: [['Add perk', '']] })) +
       panel('Cover buttons', listItems('site.heroButtons', (p) => `<div class="fields">${fld('Text', p + '.label')}${fld('Goes to', p + '.link', { list: 'linkOptions', hint: '#shop, #about, a product, or a full https:// link' })}${fld('Style', p + '.style', { type: 'select', options: [['primary', 'Solid green'], ['ghost', 'Outline']] })}</div>`, { tag: (it) => it.label || 'Button', adds: [['Add button', '']] })) +
       panel('Info strip under the cover', listItems('site.facts', (p) => `<div class="fields">${fld('Heading', p + '.title')}${fld('Text', p + '.text')}</div>`, { tag: (it) => it.title || 'Point', adds: [['Add point', '']] }), { note: 'Up to four look best. Delete them all to hide the strip.' }) +
       panel('Featured products', fld('Show the featured products section', 'site.showFeatured', { type: 'checkbox' }) + `<div class="fields">${fld('Small heading', 'site.featuredEyebrow')}${fld('Title', 'site.featuredTitle')}${fld('"View all" button text', 'site.viewAllLabel', { hint: 'Leave empty to hide the button' })}</div>`,
@@ -2761,6 +2883,7 @@ label.inline{display:flex;align-items:center;gap:8px}
       <div class="fields">
         ${fld('Page title', P + '.title')}
         ${fld('Tab name', P + '.navLabel', { hint: 'Short label in the header and footer' })}
+        ${fld('Badge next to the tab (optional)', P + '.navBadge', { ph: 'New' })}
         ${fld('Address', P + '.slug', { hint: 'yoursite.com/#address. Links update automatically.' })}
         ${fld('Small heading above the title', P + '.eyebrow')}
       </div>
@@ -2771,15 +2894,26 @@ label.inline{display:flex;align-items:center;gap:8px}
       <span class="lbl">Page content</span>
       ${sectionsEditor(P + '.sections')}`;
   }
-  const SECTION_TYPES = { text: 'Text', image: 'Image', faq: 'Questions & answers', button: 'Button', email: 'Contact email' };
+  const SECTION_TYPES = { text: 'Text', image: 'Image', faq: 'Questions & answers', button: 'Button', email: 'Contact email', stats: 'Stats strip', steps: 'Numbered steps', checklist: 'Checklist', perks: 'Benefit cards', dispatch: 'Order cutoff countdown', coalookup: 'COA lookup', newsletter: 'Newsletter signup', inquiry: 'Request form' };
   function sectionsEditor(path) {
-    return listItems(path, (sp, s) => secBody(sp, s), { tag: (s) => SECTION_TYPES[s.type] || 'Text', adds: [['Text', 'text'], ['Image', 'image'], ['Questions & answers', 'faq'], ['Button', 'button'], ['Contact email', 'email']] });
+    return listItems(path, (sp, s) => secBody(sp, s), { tag: (s) => SECTION_TYPES[s.type] || 'Text', adds: [['Text', 'text'], ['Image', 'image'], ['Questions & answers', 'faq'], ['Button', 'button'], ['Contact email', 'email'], ['Stats strip', 'stats'], ['Numbered steps', 'steps'], ['Checklist', 'checklist'], ['Benefit cards', 'perks'], ['Order cutoff countdown', 'dispatch'], ['COA lookup', 'coalookup'], ['Newsletter signup', 'newsletter'], ['Request form', 'inquiry']] });
   }
   {
     var secBody = (sp, s) => {
       if (s.type === 'image') return imgField('Image', sp + '.src', { max: 1800 }) + `<div class="fields">${fld('Description (for screen readers)', sp + '.alt')}${fld('Caption (optional)', sp + '.caption')}</div>`;
       if (s.type === 'faq') return fld('Heading (optional)', sp + '.heading') + listItems(sp + '.items', (ip) => fld('Question', ip + '.q') + fld('Answer', ip + '.a', { type: 'textarea', rows: 2 }), { tag: (it) => it.q || 'Question', adds: [['Add question', '']] });
       if (s.type === 'button') return `<div class="fields">${fld('Button text', sp + '.label')}${fld('Goes to', sp + '.link', { list: 'linkOptions' })}${fld('Style', sp + '.style', { type: 'select', options: [['primary', 'Solid green'], ['ghost', 'Outline']] })}</div>`;
+      const head2 = fld('Heading (optional)', sp + '.heading') + fld('Short intro (optional)', sp + '.body', { type: 'textarea', rows: 2 });
+      const items2 = (label, tf = 'Title', xf = 'Text (optional)') => listItems(sp + '.items', (ip) => `<div class="fields">${fld(tf, ip + '.title')}${fld(xf, ip + '.text')}</div>`, { tag: (it) => it.title || label, adds: [['Add ' + label.toLowerCase(), '']] });
+      if (s.type === 'stats') return head2 + listItems(sp + '.items', (ip) => `<div class="fields">${fld('Big text', ip + '.value', { hint: 'Only claims you can back up.' })}${fld('Small text under it', ip + '.text')}</div>`, { tag: (it) => it.value || 'Stat', adds: [['Add stat', '']] });
+      if (s.type === 'steps') return head2 + items2('Step');
+      if (s.type === 'checklist') return head2 + items2('Item');
+      if (s.type === 'perks') return head2 + items2('Benefit card');
+      if (s.type === 'dispatch') return head2 + `<div class="fields">${fld('Weekday cutoff (24-hour time)', sp + '.cutoff', { ph: '14:00' })}${fld('Weekend cutoff (empty = no weekend shipping)', sp + '.weekendCutoff', { ph: '12:00' })}</div>
+          <div class="fields">${fld('Time zone', sp + '.tz', { type: 'select', options: [['America/New_York', 'Eastern'], ['America/Chicago', 'Central'], ['America/Denver', 'Mountain'], ['America/Phoenix', 'Arizona'], ['America/Los_Angeles', 'Pacific']] })}${fld('Time zone label', sp + '.tzLabel', { ph: 'ET' })}${fld('Text above the timer', sp + '.countLabel')}</div>` + items2('Order step', 'Step name');
+      if (s.type === 'coalookup') return head2 + `<div class="fields">${fld('Search box hint', sp + '.placeholder')}${fld('Button', sp + '.button')}</div>${fld('Show certificate counts', sp + '.showCounts', { type: 'checkbox' })}<p class="hint" style="margin:0">Finds products that have a COA, by lot number (set on each product), name, SKU or CAS number.</p>`;
+      if (s.type === 'newsletter') return fld('Heading', sp + '.heading') + fld('Text', sp + '.body', { type: 'textarea', rows: 2 }) + `<div class="fields">${fld('Button', sp + '.button')}${fld('Thank-you message', sp + '.thanks')}</div><p class="hint" style="margin:0">Signups are saved under Accounts &amp; customers when Firebase is set up, and emailed to you when order alerts are set up.</p>`;
+      if (s.type === 'inquiry') return head2 + `<div class="fields">${fld('Request type (shown in your inbox)', sp + '.kind')}${fld('Button', sp + '.button')}</div><div class="fields">${fld('Products box label', sp + '.itemsLabel')}${fld('Products box hint', sp + '.itemsPh')}</div>${fld('Thank-you message', sp + '.thanks')}<p class="hint" style="margin:0">Requests are saved under Accounts &amp; customers when Firebase is set up, and emailed to you when order alerts are set up.</p>`;
       if (s.type === 'email') return fld('Heading', sp + '.heading') + fld('Text', sp + '.body', { type: 'textarea', rows: 3 }) + `<p class="hint" style="margin:0">Shows your contact email from Site settings → Footer.</p>`;
       return fld('Heading (optional)', sp + '.heading') + fld('Text', sp + '.body', { type: 'textarea', rows: 6, hint: 'Leave a blank line between paragraphs. Start lines with "- " for a bullet list.' });
     };
@@ -2818,7 +2952,7 @@ label.inline{display:flex;align-items:center;gap:8px}
           <span class="dz-prev"><span class="dz-h" style="font-family:'${d.f[0]}',sans-serif">Aa</span><span class="dz-bar"></span><span class="dz-btn"></span></span>
           <span class="dz-name">${esc(d.name)}</span><span class="dz-sw"><i style="background:${d.c.accent}"></i><i style="background:${d.c.bg}"></i><i style="background:${d.c.surface}"></i><i style="background:${d.c.text}"></i></span></button>`).join('')}</div>`,
         { wide: true, note: 'One click switches the colors, fonts and corners. Fine-tune anything below afterwards. Nothing goes live until you publish.' }) +
-      panel('Colors', `<div class="fields">${fld('Accent (buttons, glow)', 'site.colors.accent', { type: 'color' })}${fld('Background', 'site.colors.bg', { type: 'color' })}${fld('Cards & panels', 'site.colors.surface', { type: 'color' })}${fld('Text', 'site.colors.text', { type: 'color' })}</div>
+      panel('Colors', `<div class="fields">${fld('Accent (buttons, glow)', 'site.colors.accent', { type: 'color' })}${fld('Background', 'site.colors.bg', { type: 'color' })}${fld('Cards & panels', 'site.colors.surface', { type: 'color' })}${fld('Text', 'site.colors.text', { type: 'color' })}${fld('Second accent (badges, highlights)', 'site.colors.pink', { type: 'color' })}</div>
         <div><button type="button" class="btn ghost small" id="resetColors">Reset to green and black</button></div>`) +
       panel('Fonts', `<div class="fields">${fld('Headings font', 'site.theme.displayFont', { list: 'fontOptions', hint: 'Any Google Fonts name works' })}${fld('Body font', 'site.theme.bodyFont', { list: 'fontOptions' })}${fld('Text size', 'site.theme.baseSize', { type: 'select', options: [['14', 'Small'], ['15', 'Medium-small'], ['16', 'Medium'], ['17', 'Medium-large'], ['18', 'Large']] })}</div>`) +
       panel('Shapes & layout', `<div class="fields">
@@ -2855,6 +2989,12 @@ label.inline{display:flex;align-items:center;gap:8px}
         fld('Show a "I\'m not a robot" check before sending', 'site.checkout.captcha', { type: 'checkbox' }) +
         fld('Email the customer an automatic confirmation', 'site.checkout.autoresponse', { type: 'checkbox' }) +
         fld('Automatic confirmation text', 'site.checkout.autoresponseText', { type: 'textarea', rows: 3 })) +
+      panel('Cart & checkout extras', fld('Show a free-shipping progress bar in the cart', 'site.checkout.freeBar', { type: 'checkbox' }) +
+        `<div class="fields">${fld('Progress text', 'site.checkout.freeBarText', { hint: '{amount} becomes the amount left.' })}${fld('Text once it ships free', 'site.checkout.freeBarDone')}</div>` +
+        `<p class="hint" style="margin:0">Uses the lowest "Free when order is over" amount of your shipping options.</p>` +
+        fld('Offer shipment protection at checkout', 'site.checkout.protection.enabled', { type: 'checkbox' }) +
+        `<div class="fields">${fld('Name', 'site.checkout.protection.label')}${fld('Charge as', 'site.checkout.protection.type', { type: 'select', options: [['pct', 'Percent of the order'], ['flat', 'Flat fee']] })}${fld('Amount', 'site.checkout.protection.amount', { type: 'number', hint: 'Percent or dollars' })}${fld('Minimum fee', 'site.checkout.protection.min', { type: 'number' })}</div>` +
+        fld('Description', 'site.checkout.protection.text') + fld('Ticked by default', 'site.checkout.protection.preselect', { type: 'checkbox' }), { wide: true }) +
       panel('Countries you ship to', (() => {
           const live = (data.site.countries && data.site.countries.live) || ['US'];
           return `<p class="muted small" style="margin:0">Only the countries switched on here appear in the Country menu at checkout. Check that your products can be legally imported into a country before switching it on.</p>
@@ -4007,6 +4147,19 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['clicks']) && request.resource.data.clicks is number;
       allow delete: if isAdmin();
     }
+    match /subscribers/{id} {
+      // anyone can join the newsletter; only you can see the list
+      allow create: if request.resource.data.email is string && request.resource.data.email.size() < 200
+        && request.resource.data.keys().hasOnly(['email', 'source', 'at']) && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+    match /inquiries/{id} {
+      // bulk-order and quote requests from your pages
+      allow create: if request.resource.data.email is string && request.resource.data.email.size() < 200
+        && request.resource.data.items is string && request.resource.data.items.size() < 4000
+        && request.resource.data.keys().hasOnly(['kind', 'name', 'email', 'org', 'phone', 'items', 'message', 'at']) && request.resource.data.at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
     match /customers/{uid} {
       allow read, create, update: if request.auth != null && request.auth.uid == uid;
       allow read: if isAdmin();
@@ -4086,6 +4239,35 @@ service cloud.firestore {
     download(`miraresearch-customers-${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'), 'text/csv');
   };
 
+  // newsletter signups and requests
+  let leads = [];
+  const leadDate = (t) => { const d = t && (t.toDate ? t.toDate() : t.seconds ? new Date(t.seconds * 1000) : null); return d; };
+  function renderLeads() {
+    $('#leadRows').innerHTML = leads.length ? leads.map(l => `<tr style="cursor:default"><td>${esc(leadDate(l.at) ? leadDate(l.at).toLocaleDateString() : '')}</td><td>${esc(l.kind || 'Newsletter')}</td><td>${esc(l.name || '')}</td><td class="mono small">${esc(l.email || '')}</td><td class="small" style="white-space:pre-line">${esc([l.org, l.phone, l.items, l.message].filter(Boolean).join('\n'))}</td></tr>`).join('') : '<tr class="empty"><td colspan="5">Nothing yet.</td></tr>';
+    $('#leadNote').textContent = `${leads.filter(l => !l.kind).length} newsletter signups · ${leads.filter(l => l.kind).length} requests.`;
+  }
+  $('#leadLoad').onclick = async () => {
+    const btn = $('#leadLoad'); btn.disabled = true;
+    try {
+      const { A, F, auth, db } = await RL.firebase(data.site.accounts.firebase);
+      if (!auth.currentUser) await A.signInWithPopup(auth, new A.GoogleAuthProvider());
+      leads = [];
+      for (const col of ['subscribers', 'inquiries']) { const snap = await F.getDocs(F.collection(db, col)); snap.forEach(d => leads.push({ id: d.id, col, ...d.data() })); }
+      leads.sort((a, b) => ((b.at && b.at.seconds) || 0) - ((a.at && a.at.seconds) || 0));
+      renderLeads(); $('#leadExport').hidden = false; btn.textContent = 'Refresh';
+    } catch (err) {
+      const msg = /permission|insufficient/i.test(err && (err.code || err.message)) ? 'Permission denied. Copy the newest rules into Firestore (Accounts tab) and try again.' : (err && err.message) || 'Could not load. Set up Firebase under Accounts first.';
+      $('#leadNote').textContent = msg; toast(msg);
+    }
+    btn.disabled = false;
+  };
+  $('#leadExport').onclick = () => {
+    const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = [['Date', 'Type', 'Name', 'Email', 'Organization', 'Phone', 'Products', 'Message'].map(cell).join(',')];
+    leads.forEach(l => lines.push([leadDate(l.at) ? leadDate(l.at).toISOString() : '', l.kind || 'Newsletter', l.name, l.email, l.org, l.phone, l.items, l.message].map(cell).join(',')));
+    download(`miraresearch-signups-${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'), 'text/csv');
+  };
+
   // ---------- Site settings editor ----------
   const LABELS = [
     ['addToCart', 'Add to cart button'], ['chooseOption', 'Button on products with sizes'], ['showLess', '"Show less" on the home page drop-down'], ['priceFrom', '"From" before the lowest size price'], ['outOfStock', 'Out of stock'], ['inStock', 'In stock'], ['added', 'Added-to-cart message'],
@@ -4138,7 +4320,11 @@ service cloud.firestore {
 
       panel('Footer', fld('Business address', 'site.businessAddress', { type: 'textarea', rows: 2 }) + fld('Contact email', 'site.contactEmail') +
         `<div class="fields">${fld('Shop column heading', 'site.footerHeadings.shop')}${fld('Info column heading', 'site.footerHeadings.info')}${fld('Legal column heading', 'site.footerHeadings.legal')}</div>` +
-        `<div class="fields">${fld('Copyright line (after © year)', 'site.copyright')}${fld('Note on the right', 'site.footerNote')}</div>`) +
+        `<div class="fields">${fld('Copyright line (after © year)', 'site.copyright')}${fld('Note on the right', 'site.footerNote')}</div>` +
+        `<span class="lbl">Payment methods shown in the footer</span>` + listItems('site.payBadges', (pp) => fld('Name', pp + '.text', { hint: 'e.g. Visa, Mastercard, Zelle' }), { tag: (x) => x.text || 'Payment method', adds: [['Add payment method', '']] }) +
+        fld('Billing note (optional)', 'site.billingNote', { hint: 'e.g. how your store name appears on card statements.' })) +
+      panel('Chat with us button', fld('Show a floating Chat with us button', 'site.chat.enabled', { type: 'checkbox' }) + `<div class="fields">${fld('Button text', 'site.chat.label')}${fld('Panel title', 'site.chat.title')}</div>` + fld('Panel text', 'site.chat.text', { type: 'textarea', rows: 2 }) + fld('Show your contact email', 'site.chat.email', { type: 'checkbox' }) +
+        `<div class="fields">${fld('Text message number (optional)', 'site.chat.sms')}${fld('Phone number (optional)', 'site.chat.phone')}</div><div class="fields">${fld('Chat link (optional)', 'site.chat.link', { ph: 'https://…' })}${fld('Chat link label', 'site.chat.linkLabel', { ph: 'Open live chat' })}</div>`) +
       panel('Extra footer links', fld('Column heading', 'site.footerLinks.title') + listItems('site.footerLinks.links', (p) => `<div class="fields">${fld('Text', p + '.label')}${fld('Goes to', p + '.link', { list: 'linkOptions', hint: 'A tab (#about) or a full https:// link, e.g. social media' })}</div>`, { tag: (l) => l.label || 'Link', adds: [['Add link', '']] }),
         { note: 'Social media profiles, partner sites or any other links. The column hides when empty.' }) +
       panel('Disclaimer above the footer', fld('Show the disclaimer', 'site.showDisclaimer', { type: 'checkbox' }) + fld('Bold opening', 'site.disclaimerTitle') + fld('Text', 'site.disclaimer', { type: 'textarea', rows: 4 })) +
@@ -4184,7 +4370,7 @@ service cloud.firestore {
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-design]'); if (!b) return;
     const d = DESIGNS.find(x => x.id === b.dataset.design); if (!d) return;
-    data.site.colors = { ...d.c }; data.site.theme.displayFont = d.f[0]; data.site.theme.bodyFont = d.f[1]; data.site.theme.radius = d.r;
+    data.site.colors = { pink: data.site.colors.pink || '#ff5fa8', ...d.c }; data.site.theme.displayFont = d.f[0]; data.site.theme.bodyFont = d.f[1]; data.site.theme.radius = d.r;
     document.querySelectorAll('[data-design]').forEach(x => x.classList.toggle('on', x === b));
     bindAll(); markDirty(); toast(`${d.name} design applied. Publish to make it live.`);
   });
@@ -4401,6 +4587,7 @@ service cloud.firestore {
     const ok = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
     if (ok(c.accent)) { r.setProperty('--green', c.accent); r.setProperty('--on-accent', luminance(c.accent) > 0.3 ? '#06262e' : '#ffffff'); }
     if (ok(c.bg)) r.setProperty('--bg', c.bg);
+    r.setProperty('--pink', ok(c.pink) ? c.pink : c.accent || '#ff5fa8');
     if (ok(c.surface)) r.setProperty('--surface', c.surface);
     if (ok(c.text)) r.setProperty('--text', c.text);
     document.documentElement.style.colorScheme = luminance(c.bg) > 0.5 ? 'light' : 'dark';
@@ -4437,7 +4624,7 @@ service cloud.firestore {
     // tabs
     const tabs = [];
     if (site.showShopInNav) tabs.push(`<a href="#shop" data-r="shop">${esc(site.shopNavLabel)}</a>`);
-    navPages().forEach(p => tabs.push(`<a href="#${esc(p.slug)}" data-r="${esc(p.slug)}">${esc(p.navLabel || p.title)}</a>`));
+    navPages().forEach(p => tabs.push(`<a href="#${esc(p.slug)}" data-r="${esc(p.slug)}">${esc(p.navLabel || p.title)}${p.navBadge ? ` <span class="navnew">${esc(p.navBadge)}</span>` : ''}</a>`));
     if (affOn() && site.affiliates.showInNav) tabs.push(`<a href="#affiliate" data-r="affiliate">${esc(site.affiliates.navLabel || 'Affiliates')}${site.affiliates.navBadge ? ` <span class="navnew">${esc(site.affiliates.navBadge)}</span>` : ''}</a>`);
     if (accountsOn()) tabs.push(`<a href="#account" data-r="account" id="acctTab">${esc(user ? (site.accounts.signedInLabel || (user.displayName || '').split(' ')[0] || 'Account') : site.accounts.navLabel)}</a>`);
     tabs.push(`<a href="#cart" class="cartlink" data-r="cart">${esc(L.cartNav)} <b id="count">0</b></a>`);
@@ -4446,6 +4633,11 @@ service cloud.firestore {
     setText('#heroEyebrow', site.heroEyebrow); setText('#heroTitle', site.heroTitle); setText('#heroText', site.heroText);
     $('#heroEyebrow').hidden = !site.heroEyebrow;
     $('#heroButtons').innerHTML = (site.heroButtons || []).filter(b => b.label).map(b => `<a class="btn${b.style === 'ghost' ? ' ghost' : ''}" href="${esc(safeHref(b.link))}">${esc(b.label)}</a>`).join('');
+    { const T = site.heroThumbs || {}, live = products.filter(p => p.status !== 'draft'), pick = (live.filter(p => p.featured).length ? live.filter(p => p.featured) : live).slice(0, Math.max(1, Math.min(8, +T.count || 5)));
+      $('#heroThumbs').hidden = !T.enabled || !pick.length;
+      $('#heroThumbs').innerHTML = pick.map(p => `<a href="#product/${esc(p.id)}"><i>${p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="">` : esc((p.name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase())}</i>${esc(p.name)}</a>`).join('');
+      const perks = (site.heroPerks || []).map(x => typeof x === 'string' ? x : x.text).filter(Boolean);
+      $('#heroPerks').hidden = !perks.length; $('#heroPerks').innerHTML = perks.map(t => `<li>${esc(t)}</li>`).join(''); }
     const layers = (site.heroLayers || []).filter(l => l && l.src);
     const hasImg = !!site.heroImage || layers.length > 0;
     $('#heroMedia').hidden = !hasImg; $('#heroIn').classList.toggle('solo', !hasImg);
@@ -4456,7 +4648,7 @@ service cloud.firestore {
     RL.applyOffsets(site.homeOffsets);
     RL.netRefresh && RL.netRefresh(); RL.holidayRefresh && RL.holidayRefresh();
     const hs = (site.homeSections || []).map(renderSection).join('');
-    $('#homeExtra').hidden = !hs; $('#homeSections').innerHTML = hs;
+    $('#homeExtra').hidden = !hs; $('#homeSections').innerHTML = hs; tickCountdowns();
     if (site.heroImage) { const img = $('#heroImg'); if (img.getAttribute('src') !== site.heroImage) img.src = site.heroImage; img.alt = site.heroImageAlt || ''; }
     $('#heroAnim').hidden = !site.heroImage;
     const ANIMS = ['none', 'float', 'floatSlow', 'levitate', 'bob', 'breathe', 'sway', 'swing', 'rock', 'tilt', 'wave', 'drift', 'figure8', 'orbit', 'zoomDrift', 'pulse', 'heartbeat', 'jelly', 'bounce', 'glow', 'wobble3d', 'flip', 'spin', 'spinReverse'], an = (a) => ANIMS.includes(a) ? a : 'none';
@@ -4515,8 +4707,12 @@ service cloud.firestore {
     $('#foot').style.setProperty('--fcols', cols.length);
     const contact = [site.businessAddress, site.contactEmail].filter(Boolean).join('\n');
     $('#foot').innerHTML = `<div class="foot-brand"><img class="brandlogo" src="${esc(site.logo || BUILTIN_LOGO)}" alt="${esc(site.brand)}">${contact ? `<p>${esc(contact)}</p>` : ''}</div>${cols.join('')}
-      <div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.copyright)}</span>${site.shipping.showInFooter && site.shipping.notice ? `<span>${esc(site.shipping.notice)}</span>` : ''}<span>${esc(site.footerNote)}</span></div>`;
+      <div class="legal"><span>© ${new Date().getFullYear()} ${esc(site.copyright)}</span>${site.shipping.showInFooter && site.shipping.notice ? `<span>${esc(site.shipping.notice)}</span>` : ''}<span>${esc(site.footerNote)}</span>${(site.payBadges || []).filter(Boolean).length ? `<span class="paybadges" aria-label="Payment methods we accept">${site.payBadges.filter(Boolean).map(b => `<span>${esc(typeof b === 'string' ? b : b.text)}</span>`).join('')}</span>` : ''}${site.billingNote ? `<span class="billnote">${esc(site.billingNote)}</span>` : ''}</div>`;
     RL.applyLogo && RL.applyLogo();
+    { const Ch = site.chat || {}; setText('#chatBtnT', Ch.label || 'Chat with us'); setText('#chatTitle', Ch.title || ''); setText('#chatText', Ch.text || '');
+      const links = [Ch.email !== false && site.contactEmail ? [`mailto:${site.contactEmail}`, 'Email us', site.contactEmail] : null, Ch.sms ? [`sms:${String(Ch.sms).replace(/[^\d+]/g, '')}`, 'Text us', Ch.sms] : null, Ch.phone ? [`tel:${String(Ch.phone).replace(/[^\d+]/g, '')}`, 'Call us', Ch.phone] : null, Ch.link ? [safeHref(Ch.link), Ch.linkLabel || 'Open chat', ''] : null].filter(Boolean);
+      $('#chatBtn').hidden = !Ch.enabled || !links.length; document.body.classList.toggle('chat-on', !!Ch.enabled && !!links.length); if ($('#chatBtn').hidden) $('#chatBox').hidden = true;
+      $('#chatLinks').innerHTML = links.map(([h, l, v]) => `<a href="${esc(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}><span>${esc(l)}</span><span class="muted small">${esc(v)}</span></a>`).join('') || '<p class="small muted">Add your contact email in the admin to show it here.</p>'; }
     saveCart();
   }
 
@@ -4649,9 +4845,20 @@ service cloud.firestore {
     $('#add').disabled = !ok; $('#add').textContent = ok ? L.addToCart : L.outOfStock;
     if ($('#pSku')) $('#pSku').textContent = v.sku || p.sku; if ($('#pSize')) $('#pSize').textContent = v.label;
   }
+  function freeBarHTML() { try { return freeBarInner(); } catch { return ''; } }
+  function freeBarInner() {
+    const C = site.checkout; if (!C.freeBar) return '';
+    const lines = cartLines(); if (!lines.length) return '';
+    const dr = ls.get('rl_co_draft', {}) || {}, sub = lines.reduce((s2, l) => s2 + l.p.price * l.qty, 0), c = dr.country || 'US';
+    const fits = (o) => (o.where === 'all' || (c === 'US' ? o.where !== 'intl' : o.where === 'intl')) && !(c === 'US' && (o.states || []).length && !(o.states || []).includes(dr.state)) && !(c === 'US' && dr.state && (o.exceptStates || []).includes(dr.state));
+    const ths = (site.shippingOptions || []).filter(o => o.enabled && o.name && fits(o) && +o.freeOver > 0).map(o => +o.freeOver);
+    const th = ths.length ? Math.min(...ths) : +C.freeOver || 0; if (!th) return '';
+    if (sub >= th) return `<div class="freebar done">${esc(C.freeBarDone || 'Your order ships free.')}</div>`;
+    return `<div class="freebar"><span>${esc(String(C.freeBarText || '').replace('{amount}', money(th - sub)))}</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(sub / th * 100)}"><i style="width:${Math.min(100, sub / th * 100).toFixed(1)}%"></i></div></div>`;
+  }
   function renderCart() {
     const lines = cartLines();
-    $('#lines').innerHTML = lines.length ? lines.map(({ p, qty }) => `
+    $('#lines').innerHTML = freeBarHTML() + (lines.length ? lines.map(({ p, qty }) => `
       <div class="line">
         <div class="thumb">${p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="">` : ''}</div>
         <div><span class="sku">${esc(p.sku)}</span><div style="font-weight:600">${esc(p.name)}</div>
@@ -4660,7 +4867,7 @@ service cloud.firestore {
             <button class="rm" data-rm="${esc(p.key)}">${esc(L.remove)}</button>
           </div></div>
         <span class="price">${money(p.price * qty)}</span>
-      </div>`).join('') : `<div class="empty">${esc(L.cartEmpty)}<br><a class="btn" href="#shop">${esc(L.browse)}</a></div>`;
+      </div>`).join('') : `<div class="empty">${esc(L.cartEmpty)}<br><a class="btn" href="#shop">${esc(L.browse)}</a></div>`);
     const sub = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
     $('#subtotal').textContent = money(sub); $('#total').textContent = money(sub);
     $('#checkout').disabled = !lines.length;
@@ -4669,15 +4876,84 @@ service cloud.firestore {
     {
       if (s.type === 'image') return s.src ? `<figure class="sec sec-img"><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy">${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>` : '';
       if (s.type === 'faq') return `<div class="sec">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${(s.items || []).filter(i => i.q).map((i, n) => `<details${n ? '' : ' open'}><summary>${esc(i.q)}</summary>${rich(i.a)}</details>`).join('')}</div>`;
+      const H = s.heading ? `<h2>${esc(s.heading)}</h2>` : '', I = s.body && s.type !== 'text' ? `<p class="sec-intro">${esc(s.body)}</p>` : '', its = (s.items || []).filter(i => i.title || i.value || i.text);
+      if (s.type === 'stats') return its.length ? `<div class="sec wide sec-stats">${H}${I}<div class="stats">${its.map(i => `<div><b>${esc(i.value || i.title)}</b><span>${esc(i.text || i.label || '')}</span></div>`).join('')}</div></div>` : '';
+      if (s.type === 'steps') return `<div class="sec wide">${H}${I}<div class="steps">${its.map(i => `<div><b>${esc(i.title)}</b>${i.text ? `<p>${esc(i.text)}</p>` : ''}</div>`).join('')}</div></div>`;
+      if (s.type === 'checklist') return `<div class="sec wide">${H}${I}<div class="checks">${its.map(i => `<div><i><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div><b>${esc(i.title)}</b>${i.text ? `<p>${esc(i.text)}</p>` : ''}</div></div>`).join('')}</div></div>`;
+      if (s.type === 'perks') return `<div class="sec wide">${H}${I}<div class="perks">${its.map(i => `<div><b>${esc(i.title)}</b>${i.text ? `<p>${esc(i.text)}</p>` : ''}</div>`).join('')}</div></div>`;
+      if (s.type === 'dispatch') { const st = its.length ? its : [{ title: 'Order placed' }, { title: 'Packed' }, { title: 'Shipped' }, { title: 'Delivered' }];
+        return `<div class="sec wide">${H}${I}<div class="dispatch"><div class="cd-box" data-cutoff="${esc(s.cutoff || '14:00')}" data-wkend="${esc(s.weekendCutoff || '')}" data-tz="${esc(s.tz || 'America/New_York')}" data-tzlabel="${esc(s.tzLabel || 'ET')}"><small>${esc(s.countLabel || 'Order within')}</small><div class="cd-time"><span><b data-cd="h">--</b><em>hours</em></span><span><b data-cd="m">--</b><em>min</em></span><span><b data-cd="s">--</b><em>sec</em></span></div><p class="cd-note" data-cd="note"></p></div>
+          <div class="track" style="--n:${st.length}">${st.map((x, n) => `<div class="${n === 0 ? 'on now' : ''}"><i>✓</i><b>${esc(x.title)}</b>${x.text ? `<span>${esc(x.text)}</span>` : ''}</div>`).join('')}</div></div></div>`; }
+      if (s.type === 'coalookup') { const withCoa = products.filter(p => p.status !== 'draft' && p.coa), live = products.filter(p => p.status !== 'draft');
+        return `<div class="sec wide lookup">${H}${I}<form data-lookup><input type="search" name="q" placeholder="${esc(s.placeholder || 'Lot number, product name or SKU')}" autocomplete="off" aria-label="Search certificates"><button class="btn" type="submit">${esc(s.button || 'Find certificate')}</button></form>
+          ${s.showCounts !== false ? `<div class="lookup-count"><span><b>${withCoa.length}</b>Certificates published</span><span><b>${live.length ? Math.round(withCoa.length / live.length * 100) : 0}%</b>of products covered</span></div>` : ''}<div class="lookup-res" aria-live="polite"></div></div>`; }
+      if (s.type === 'newsletter') return `<div class="sec wide"><div class="nl"><div>${H}${s.body ? `<p>${esc(s.body)}</p>` : ''}</div><form data-newsletter><input type="email" name="email" required placeholder="you@lab.org" autocomplete="email" aria-label="Email address"><button class="btn" type="submit">${esc(s.button || 'Subscribe')}</button><p class="sec-msg small" aria-live="polite" data-thanks="${esc(s.thanks || 'Thanks, you are on the list.')}"></p></form></div></div>`;
+      if (s.type === 'inquiry') return `<div class="sec wide">${H}${I}<form class="req-form" data-inquiry data-kind="${esc(s.kind || 'Bulk order request')}" data-thanks="${esc(s.thanks || 'Thanks. We will email you a quote within one business day.')}">
+          <label>Name<input name="name" required maxlength="80" autocomplete="name"></label><label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+          <label>Organization or lab (optional)<input name="org" maxlength="120" autocomplete="organization"></label><label>Phone (optional)<input name="phone" maxlength="40" autocomplete="tel"></label>
+          <label class="full">${esc(s.itemsLabel || 'Products and quantities')}<textarea name="items" rows="4" required maxlength="2000" placeholder="${esc(s.itemsPh || 'e.g. RU-58841 50mg/ml × 20')}"></textarea></label>
+          <label class="full">Anything else (optional)<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+          <div class="full row" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button class="btn" type="submit">${esc(s.button || 'Request a quote')}</button><p class="sec-msg small" aria-live="polite" style="margin:0"></p></div></form></div>`;
       if (s.type === 'button') return s.label ? `<div class="sec"><a class="btn${s.style === 'ghost' ? ' ghost' : ''}" href="${esc(safeHref(s.link))}">${esc(s.label)}</a></div>` : '';
       if (s.type === 'email') return `<div class="sec">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${rich(s.body)}<p class="mono" style="user-select:all">${esc(site.contactEmail)}</p></div>`;
       return `<div class="sec">${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}${rich(s.body)}</div>`;
     }
   }
+  // order cutoff countdown, ticking every second for every countdown on the page
+  const tzNow = (tz) => { try { const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()), g = (t) => (f.find(x => x.type === t) || {}).value; return { wd: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(g('weekday')), s: +g('hour') * 3600 + +g('minute') * 60 + +g('second') }; } catch { const d = new Date(); return { wd: d.getDay(), s: d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() }; } };
+  const hms = (t) => { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? +m[1] * 3600 + +m[2] * 60 : null; };
+  const DAYN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  function tickCountdowns() {
+    document.querySelectorAll('.cd-box').forEach(b => {
+      const now = tzNow(b.dataset.tz), cutFor = (wd) => (wd === 0 || wd === 6) ? hms(b.dataset.wkend) : hms(b.dataset.cutoff), cut = cutFor(now.wd), set = (k, v) => { const e = b.querySelector(`[data-cd="${k}"]`); if (e) e.textContent = v; };
+      const fmtT = (sec) => { const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60); return new Date(2000, 0, 1, h, m).toLocaleTimeString([], { hour: 'numeric', minute: m ? '2-digit' : undefined }) + ' ' + b.dataset.tzlabel; };
+      if (cut != null && now.s < cut) { const left = cut - now.s; set('h', String(Math.floor(left / 3600)).padStart(2, '0')); set('m', String(Math.floor(left % 3600 / 60)).padStart(2, '0')); set('s', String(left % 60).padStart(2, '0')); set('note', `to have your order ship today. Cutoff ${fmtT(cut)}.`); b.classList.remove('closed'); return; }
+      let k = 1; while (k < 8 && cutFor((now.wd + k) % 7) == null) k++;
+      const nd = (now.wd + k) % 7, nc = cutFor(nd), left = (86400 - now.s) + (k - 1) * 86400 + (nc || 0);
+      set('h', String(Math.min(99, Math.floor(left / 3600))).padStart(2, '0')); set('m', String(Math.floor(left % 3600 / 60)).padStart(2, '0')); set('s', String(left % 60).padStart(2, '0'));
+      set('note', `until the next cutoff. Orders placed now ship ${k === 1 ? 'tomorrow' : DAYN[nd]}.`); b.classList.add('closed');
+    });
+  }
+  setInterval(tickCountdowns, 1000);
+  const lookupHit = (q) => { const n = q.trim().toLowerCase(); if (!n) return []; return products.filter(p => p.status !== 'draft' && p.coa && [p.lot, p.sku, p.name, p.cas, ...(p.variants || []).map(v => v.sku)].some(v => v && String(v).toLowerCase().includes(n))); };
+  document.addEventListener('submit', async (e) => {
+    const f = e.target;
+    if (f.matches('[data-lookup]')) { e.preventDefault(); const q = f.q.value, res = f.parentElement.querySelector('.lookup-res'), hits = lookupHit(q);
+      res.innerHTML = hits.length ? hits.map(p => `<a class="coa-link" href="${esc(p.coa)}" target="_blank" rel="noopener"><span><b>${esc(p.name)}</b><br><span class="muted small">${esc([p.lot ? 'Lot ' + p.lot : '', p.sku, p.size].filter(Boolean).join(' · '))}</span></span><span class="small">${esc(L.coaTitle || 'View COA')} →</span></a>`).join('') : `<p class="muted" style="margin:0">No certificate matches "${esc(q)}". Check the lot number on your vial label, or email us and we will send it.</p>`;
+      track('coa_lookup', q.slice(0, 40)); return; }
+    if (f.matches('[data-newsletter]')) { e.preventDefault(); const msg = f.querySelector('.sec-msg'), email = f.email.value.trim().toLowerCase(), btn = f.querySelector('button');
+      btn.disabled = true; msg.className = 'sec-msg small'; msg.textContent = 'Signing you up…';
+      try { await saveLead('subscribers', { email, source: location.hash.slice(1) || 'home' }, `New newsletter signup: ${email}`, `${email} joined your newsletter list.`); msg.className = 'sec-msg small ok'; msg.textContent = msg.dataset.thanks; f.email.value = ''; }
+      catch (err) { msg.className = 'sec-msg small bad'; msg.textContent = err.message || 'Could not sign you up. Please try again.'; }
+      btn.disabled = false; return; }
+    if (f.matches('[data-inquiry]')) { e.preventDefault(); const msg = f.querySelector('.sec-msg'), btn = f.querySelector('button[type=submit]'), v = (k) => (f[k] ? f[k].value.trim() : '');
+      const rec = { kind: f.dataset.kind, name: v('name'), email: v('email').toLowerCase(), org: v('org'), phone: v('phone'), items: v('items'), message: v('message') };
+      btn.disabled = true; msg.className = 'sec-msg small'; msg.textContent = 'Sending…';
+      try { await saveLead('inquiries', rec, `${rec.kind} from ${rec.name}`, [`${rec.kind}`, `Name: ${rec.name}`, `Email: ${rec.email}`, rec.org ? `Organization: ${rec.org}` : '', rec.phone ? `Phone: ${rec.phone}` : '', '', 'Products and quantities:', rec.items, rec.message ? '\nMessage:\n' + rec.message : ''].filter(x => x !== '').join('\n'), rec.email);
+        msg.className = 'sec-msg small ok'; msg.textContent = f.dataset.thanks; f.reset(); }
+      catch (err) { msg.className = 'sec-msg small bad'; msg.textContent = err.message || 'Could not send. Please try again.'; }
+      btn.disabled = false; }
+  });
+  // newsletter signups and bulk requests: saved to your database when accounts are set up, and emailed to you when order alerts are set up
+  async function saveLead(col, rec, subject, text, replyTo) {
+    let saved = false, mailed = false;
+    if (RL.parseFirebase && RL.parseFirebase(site.accounts.firebase)) {
+      try { const { F, db } = await RL.firebase(site.accounts.firebase); await F.addDoc(F.collection(db, col), { ...rec, at: F.serverTimestamp() }); saved = true; } catch (err) { console.warn('Could not save', col, err && err.message); }
+    }
+    const tos = String(((site.emails || {}).notify || {}).to || '').split(/[,;\s]+/).filter(x => /@/.test(x));
+    if (RL.emailsReady(site) && tos.length) {
+      try { await Promise.all(tos.map(to => RL.sendEmail(site, { to, toName: site.brand, subject: `${site.brand}: ${subject}`, text, html: `<pre style="font:14px/1.5 Arial,sans-serif;white-space:pre-wrap">${esc(text)}</pre>`, replyTo }))); mailed = true; } catch (err) { console.warn('Could not email', err && err.message); }
+    }
+    if (!saved && !mailed) throw new Error(site.contactEmail ? `This form isn't connected yet. Please email ${site.contactEmail}.` : 'This form isn\'t connected yet. Please try again later.');
+  }
   function renderPage(p) {
-    $('#pageBody').innerHTML = `${p.eyebrow ? `<span class="label">${esc(p.eyebrow)}</span>` : ''}<h1>${esc(p.title)}</h1>${p.sections.map(renderSection).join('')}`;
+    $('#pageBody').innerHTML = `${p.eyebrow ? `<span class="label">${esc(p.eyebrow)}</span>` : ''}<h1>${esc(p.title)}</h1>${p.sections.map(renderSection).join('')}`; tickCountdowns();
   }
 
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('#chatBtn')) { const b = $('#chatBox'); b.hidden = !b.hidden; $('#chatBtn').setAttribute('aria-expanded', String(!b.hidden)); return; }
+    if (e.target.closest('#chatX') || (!$('#chatBox').hidden && !e.target.closest('#chatBox'))) { $('#chatBox').hidden = true; $('#chatBtn').setAttribute('aria-expanded', 'false'); }
+  });
   function saveCart() { ls.set('rl_cart', cart); const c = $('#count'); if (c) c.textContent = cart.reduce((s, l) => s + l.qty, 0); }
   function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 1800); }
 
@@ -4734,6 +5010,7 @@ service cloud.firestore {
   const shipPick = () => { const os = shipOpts(); return os.find(o => o.id === coShip) || os[0] || null; };
   const shipCost = (o, base) => !o ? 0 : +o.freeOver > 0 && base >= +o.freeOver ? 0 : Math.max(0, Math.round((+o.price || 0) * 100) / 100);
   function cartLines() { return cart.map(l => { const p = lineItem(l); return p ? { ...l, p } : null; }).filter(Boolean); }
+  let coProt = null;   // shipment protection: null until the shopper decides, then true or false
   function totals(m) {
     const C = site.checkout, lines = cartLines();
     const sub = Math.round(lines.reduce((s, l) => s + l.p.price * l.qty, 0) * 100) / 100;
@@ -4743,7 +5020,9 @@ service cloud.firestore {
     const ship = so ? shipCost(so, base) : +C.freeOver > 0 && base >= +C.freeOver ? 0 : Math.max(0, +C.flatRate || 0);
     const adj = m && +m.adjustPct ? Math.round(base * (+m.adjustPct) / 100 * 100) / 100 : 0;
     const commission = coCode ? Math.round(base * coCode.commissionPct / 100 * 100) / 100 : 0;
-    return { lines, sub, disc, base, ship, so, adj, commission, total: Math.max(0, Math.round((base + ship + adj) * 100) / 100) };
+    const P2 = C.protection || {}, protOn = !!P2.enabled && lines.length > 0 && (coProt == null ? !!P2.preselect : coProt);
+    const prot = protOn ? Math.round(Math.max(+P2.min || 0, P2.type === 'flat' ? +P2.amount || 0 : base * (+P2.amount || 0) / 100) * 100) / 100 : 0;
+    return { lines, sub, disc, base, ship, so, adj, prot, commission, total: Math.max(0, Math.round((base + ship + adj + prot) * 100) / 100) };
   }
   const iconFor = (m) => m.icon ? `<img src="${esc(m.icon)}" alt="">` : esc((m.name || '?').trim()[0].toUpperCase());
   const adjText = (m) => +m.adjustPct ? `${+m.adjustPct > 0 ? '+' : ''}${+m.adjustPct}%` : '';
@@ -4899,8 +5178,14 @@ service cloud.firestore {
       <div class="pm-list" role="radiogroup">${os.map(o => { const c = shipCost(o, base); return `<label class="pm ship${o.id === cur.id ? ' on' : ''}">
         <input type="radio" name="ship_choice" value="${esc(o.id)}" ${o.id === cur.id ? 'checked' : ''}>
         <span><span class="pm-name">${esc(o.name)}</span>${o.description || o.days ? `<br><span class="pm-desc">${esc([o.description, o.days].filter(Boolean).join(' · '))}</span>` : ''}${+o.freeOver > 0 && c ? `<br><span class="pm-desc">Free over ${money(+o.freeOver)}</span>` : ''}</span>
-        <span class="ship-price">${c ? money(c) : esc(site.checkout.freeLabel)}</span></label>`; }).join('')}</div>`;
+        <span class="ship-price">${c ? money(c) : esc(site.checkout.freeLabel)}</span></label>`; }).join('')}</div>${protHTML()}`;
   }
+  function protHTML() {
+    const P2 = site.checkout.protection || {}; if (!P2.enabled) return '';
+    const t = totals(), on = coProt == null ? !!P2.preselect : coProt, fee = Math.round(Math.max(+P2.min || 0, P2.type === 'flat' ? +P2.amount || 0 : t.base * (+P2.amount || 0) / 100) * 100) / 100;
+    return `<label class="prot"><input type="checkbox" id="coProt" ${on ? 'checked' : ''}><span><b>${esc(P2.label || 'Shipment protection')}</b><small>${esc(P2.text || '')}</small></span><span class="pp">${money(fee)}</span></label>`;
+  }
+  document.addEventListener('change', (e) => { if (e.target.id === 'coProt') { coProt = e.target.checked; renderSummary(); renderMethodDetail(); } });
   function renderMethodDetail() {
     const m = methods().find(x => x.id === coMethod); if (!m) return;
     const t = totals(m);
@@ -4920,6 +5205,7 @@ service cloud.firestore {
       ${t.disc ? `<div class="row" style="color:var(--green)"><span>${coCode.ghost ? `Partner discount · ${coCode.discountPct}%` : `Discount (${esc(coCode.code)} · ${coCode.discountPct}%)`}</span><span>−${money(t.disc)}</span></div>` : ''}
       <div class="row"><span>${esc(L.shipping)}${t.so ? `<br><span class="muted small">${esc(t.so.name)}</span>` : ''}</span><span>${t.ship ? money(t.ship) : esc(site.checkout.freeLabel)}</span></div>
       ${t.adj ? `<div class="row"><span>${esc(m.name)} ${t.adj < 0 ? 'discount' : 'fee'} (${esc(adjText(m))})</span><span>${t.adj < 0 ? '−' : ''}${money(Math.abs(t.adj))}</span></div>` : ''}
+      ${t.prot ? `<div class="row"><span>${esc((site.checkout.protection || {}).label || 'Shipment protection')}</span><span>${money(t.prot)}</span></div>` : ''}
       <div class="row total"><span>${esc(L.total)}</span><span>${money(t.total)}</span></div>
       ${affOn() ? `<div class="codebox"><label for="coCodeIn">${esc(site.affiliates.codeLabel)}</label>
         <div class="coderow"><input id="coCodeIn" value="${esc(coCode ? (coCode.ghost ? '' : coCode.code) : coCodeTyped)}" maxlength="20" autocomplete="off" placeholder="${coCode && coCode.ghost ? 'Partner discount' : 'CODE'}"${coCode ? ' readonly' : ''}>
@@ -5001,6 +5287,7 @@ service cloud.firestore {
       _next: `${location.href.split('#')[0].split('?')[0]}#order-${no}`,
       'Order number': no, Items: items, Subtotal: money(t.sub), Shipping: `${t.so ? t.so.name + ' · ' : ''}${t.ship ? money(t.ship) : C.freeLabel}`,
       ...(t.adj ? { [`${m.name} adjustment`]: `${t.adj < 0 ? '-' : ''}${money(Math.abs(t.adj))}` } : {}),
+      ...(t.prot ? { [(C.protection || {}).label || 'Shipment protection']: money(t.prot) } : {}),
       ...(t.disc ? { Discount: `-${money(t.disc)} (${coCode.code}, ${coCode.discountPct}%)`, 'Affiliate commission': `${money(t.commission)} (${coCode.commissionPct}%)` } : {}),
       Country: RL.countryName(coCountry()), Total: money(t.total), 'Payment method': m.name, 'Research-use confirmation': 'Confirmed: ' + site.attest,
       ...(coCountry() !== 'US' ? { 'Import confirmation': 'Confirmed: ' + (C.intlAttest || '').replace(/\{country\}/g, RL.countryName(coCountry())) } : {}),
@@ -5534,7 +5821,7 @@ service cloud.firestore {
         id, number: no, status: 'new', createdAt: F.serverTimestamp(), updatedAt: F.serverTimestamp(),
         history: [{ status: 'new', at: new Date().toISOString() }],
         items: t.lines.map(({ p, qty }) => ({ id: p.pid || p.id, sku: p.sku, name: p.name, price: p.price, qty, ...(p.variant ? { variant: p.variant } : {}) })),
-        subtotal: t.sub, shipping: t.ship, shippingMethod: t.so ? { id: t.so.id, name: t.so.name, days: t.so.days || '' } : null, adjustment: t.adj, total: t.total, currency: site.currency || '$',
+        subtotal: t.sub, shipping: t.ship, shippingMethod: t.so ? { id: t.so.id, name: t.so.name, days: t.so.days || '' } : null, adjustment: t.adj, protection: t.prot || 0, total: t.total, currency: site.currency || '$',
         method: { id: m.id, name: m.name },
         customer: { name: v('name'), email: v('email'), phone: v('phone') },
         address: { line1: v('line1'), line2: v('line2'), city: v('city'), state: v('state'), zip: v('zip'), country: RL.countryName(coCountry()), countryCode: coCountry() },
